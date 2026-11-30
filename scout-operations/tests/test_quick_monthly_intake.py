@@ -113,8 +113,9 @@ class MonthlyRoutingIntegrationTests(unittest.TestCase):
         from unittest.mock import patch
         import quick_monthly_intake as intake
 
-        award = "NA22OAR4590179"
-        project = {"Record ID": "spark-1", "Award Number(s)": award, "Project Title": "Project"}
+        award = "NA21OAR4590367"
+        oarx = "NA25OARX459C0342-T1-01"
+        project = {"Record ID": "spark-1", "Award Number(s)": award + "; " + oarx, "Project Title": "Project"}
         ci_award = "NA20OAR4320278"
         ci_project = {"Record ID": "spark-ci", "Award Number(s)": ci_award,
                       "Project Title": "Mountain radar calibration",
@@ -122,6 +123,11 @@ class MonthlyRoutingIntegrationTests(unittest.TestCase):
                       "Research Keywords": "mountain radar", "Managing WPO Program": "Test WPO program"}
         variants = [
             ("full", {}, {}, "NEW CANDIDATE"),
+            ("oarx", {}, {}, "NEW CANDIDATE"),
+            ("mixed", {"Suggested Parent Project": "Do not preselect", "Proposed Project Title": "Do not preselect"}, {}, "NEEDS INVESTIGATION"),
+            ("mixed-unmatched", {}, {}, "NEEDS INVESTIGATION"),
+            ("mixed-unproven", {}, {}, None),
+            ("ci-award-only", {}, {"funding_assessment": {"same_project_verified": True}}, None),
             ("abstract-gap", {"Brief Abstract": ""}, {}, "NEEDS INVESTIGATION"),
             ("unresolved-funding", {}, {"funding_assessment": {"same_project_verified": False}}, "NEEDS INVESTIGATION"),
             ("preprint", {}, {}, None),
@@ -154,13 +160,18 @@ class MonthlyRoutingIntegrationTests(unittest.TestCase):
             note = {"preprint": "\nAPI publication status: Preprint",
                     "version": "\nAPI explicit version relationship: present",
                     "alias": "\nAPI output alias: https://example.org/publication"}.get(name, "")
-            source_award = ci_award if name.startswith("ci-") else award
-            proof = "" if name == "no-proof" else "\nAPI exact funding reference: " + source_award + " " + source
+            source_award = ci_award if name.startswith("ci-") else oarx if name == "oarx" else award
+            source_awards = [source_award]
+            if name.startswith("mixed"):
+                source_awards.append("NA22NWS4320003" if name == "mixed-unmatched" else ci_award)
+            verified_awards = {"no-proof": [], "mixed-unproven": [ci_award]}.get(name, source_awards)
+            proof = "".join("\nAPI exact funding reference: " + verified + " " + source
+                            for verified in verified_awards)
             rows.append({"DOI": doi, "Title": "Fixture study " + name, "Output Type": "1",
                          "Publication Date": "2026-11-17", "Authors / PI": "Researcher",
                          "Brief Abstract": "Available abstract of this test fixture.",
                          "Output URL": "https://doi.org/" + doi, "Evidence URL": source,
-                         "Funding Evidence URL": source, "NOAA Award Number(s)": source_award,
+                         "Funding Evidence URL": source, "Suggested Parent Project": "", "Proposed Project Title": "", "NOAA Award Number(s)": ", ".join(source_awards),
                          "Scout Discovery Rationale": "API date basis: " + basis + proof + note, **changes})
             entries.append({"source_batch_id": "2026-12-01-monthly-api-2026-11-part001",
                             "identity": "doi:" + doi, "cohort": "2026-11",
@@ -216,16 +227,25 @@ class MonthlyRoutingIntegrationTests(unittest.TestCase):
                 by_name = {o["identity"].split("/")[-1]: o for o in report["originals"]}
                 for name, _, _, expected in variants:
                     self.assertEqual(by_name[name]["classification"], expected, name)
-                self.assertEqual(len(report["draft_paths_created"]), 4)
+                self.assertEqual(len(report["draft_paths_created"]), 7)
                 for path in report["draft_paths_created"]:
                     row = intake.rows_from_csv(root / path)[0]
                     self.assertEqual(len(row), 24)
                     self.assertEqual(row["Candidate ID"], "")
+                    if "/mixed" in row["DOI"]:
+                        self.assertEqual(row["Suggested Parent Project"], "")
+                        self.assertEqual(row["Proposed Project Title"], "")
+                        self.assertIn(award, row["NOAA Award Number(s)"])
+                        self.assertIn("other awards require their own verification",
+                                      row["Scout Discovery Rationale"])
                 self.assertEqual(by_name["reviewed"]["status"], "prior_human_review_requires_reconciliation")
                 self.assertEqual(by_name["alias"]["status"], "alternate_identity_review")
                 self.assertEqual(by_name["registry-only"]["status"], "unverified_publication")
                 self.assertEqual(by_name["no-proof"]["status"], "direct_wpo_funding_unverified")
                 self.assertEqual(by_name["ci-plausible"]["status"], "non459_attribution_research")
+                self.assertEqual(by_name["ci-plausible"]["attribution_research_seed"]["identity"],
+                                 "doi:10.1234/ci-plausible")
+                self.assertEqual(by_name["mixed-unproven"]["status"], "direct_wpo_funding_unverified")
                 self.assertEqual(by_name["ci-missing-abstract"]["non459_project_screen"]["relevance"],
                                  "insufficient_metadata")
                 replay = intake.build(root, root, root, write_drafts=True)
@@ -253,7 +273,7 @@ class MonthlyRoutingIntegrationTests(unittest.TestCase):
                 })
                 promotion.promote()
                 first = {p.name: p.read_bytes() for p in batches.glob("*.csv")}
-                self.assertEqual(len(first), 4)
+                self.assertEqual(len(first), 7)
                 promotion.promote()
                 self.assertEqual(first, {p.name: p.read_bytes() for p in batches.glob("*.csv")})
 

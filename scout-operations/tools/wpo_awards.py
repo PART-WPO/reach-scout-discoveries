@@ -7,8 +7,8 @@ This does NOT authorize automatic Smartsheet or REACH insertion.
 """
 import re
 
-NOAA_OAR = re.compile(r"^NA\d{2}OARX?(\d{3})C?\d{4,}(?:-[A-Z0-9]+)?$", re.I)
-WPO_459 = re.compile(r"^NA\d{2}OARX?459C?\d{4,}(?:-[A-Z0-9]+)?$", re.I)
+NOAA_OAR = re.compile(r"^NA\d{2}OARX?(\d{3})C?\d{4,}(?:-T\d+-\d+|-[A-Z0-9]+)?$", re.I)
+WPO_459 = re.compile(r"^NA\d{2}OARX?459C?\d{4,}(?:-T\d+-\d+|-[A-Z0-9]+)?$", re.I)
 
 
 def oar_segment(award):

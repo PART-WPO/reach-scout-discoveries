@@ -10,6 +10,8 @@ class WpoAwardRuleTests(unittest.TestCase):
     def test_exact_459_variants_only(self):
         self.assertTrue(is_wpo_459("NA21OAR4590367"))
         self.assertTrue(is_wpo_459("NA26OARX459C0001"))
+        self.assertTrue(is_wpo_459("NA25OARX459C0342-T1-01"))
+        self.assertFalse(is_wpo_459("NA25OARX432C0342-T1-459"))
         for other in ("NA22OAR0110123", "NA22OAR4690123",
                       "NA20OAR4320278", "NA20NES4320003",
                       "NA26OARX459C0001-not-a-match", "NA22OAR459"):

@@ -149,15 +149,22 @@ def shared_identity_route(public_result, shared_result, title):
     return "no_public_identity_match"
 
 
-def check_funding(row, entry, spark):
+def award_numbers(value):
+    return {award.upper() for award in AWARD.findall(value or "")}
+
+
+def check_funding(row, entry, spark, exact_wpo_awards=()):
     # The harvest has already selected SPARK PRIMARY award matches. Recheck them
     # independently against SPARK primary Award Number(s), NEVER Related Award(s).
-    awards = {a.upper() for a in AWARD.findall(row.get("NOAA Award Number(s)", ""))}
-    candidates = [r for r in spark if
-                  awards & {x.upper() for x in AWARD.findall(r.get("Award Number(s)", ""))}]
-    found = {a for r in candidates for a in AWARD.findall(r.get("Award Number(s)", ""))}
-    if not awards or not awards.issubset({x.upper() for x in found}):
+    awards = award_numbers(row.get("NOAA Award Number(s)"))
+    candidates = [row for row in spark if awards & award_numbers(row.get("Award Number(s)"))]
+    found = set().union(*(award_numbers(row.get("Award Number(s)")) for row in candidates))
+    missing = sorted(awards - found)
+    independently_matched = any(is_wpo_459(award) and award in awards and award in found
+                                for award in exact_wpo_awards)
+    if not awards or (missing and not independently_matched):
         return candidates, "unmatched_primary_award", ["Missing matching primary SPARK award"]
+    issues = ["Unresolved primary SPARK award: " + award for award in missing]
     research = entry.get("substantive_research") or {}
     assessment = research.get("funding_assessment") or {}
     # Hold only EXPLICIT contradicting source evidence, not missing independent
@@ -173,7 +180,7 @@ def check_funding(row, entry, spark):
     # all eligible associations but require a reviewer to select the parent.
     unique = {r.get("Record ID") for r in candidates}
     if len(unique) > 1 or len(awards) > 1:
-        return candidates, "multiple_project_matches", ["Check award-specific parent projects; do not assign one arbitrarily"]
+        return candidates, "multiple_project_matches", issues + ["Check award-specific parent projects; do not assign one arbitrarily"]
     return candidates, "primary_award_matched", []
 
 
@@ -325,7 +332,7 @@ def monthly_review_guidance(entry, row, status, funding_status, missing, recover
     elif funding_status == "multiple_project_matches":
         funding_summary = (
             "The API lists awards " + awards +
-            " associated with more than one SPARK primary project; which "
+            " with multiple possible or unresolved SPARK associations; which "
             "project supported this output remains a human attribution question.")
     else:
         funding_summary = (
@@ -476,11 +483,13 @@ def build(root, reach_root, spark_root, write_drafts=False):
             public_disposition = (shared_disposition(shared_index, preprint_watch, doi=doi,
                                  title=title, url=raw.get("Output URL", "")) if shared_index else None)
             prior_human_review=reviewer_hold_for_proposal(doi, reviewer_feedback)
-            funding_matches, funding_status, funding_issues = check_funding(raw, entry, spark)
-            issues = list(funding_issues)
             refs = funding_references(doi, rationale)
-            awards = {award.upper() for award in AWARD.findall(raw.get("NOAA Award Number(s)", ""))}
-            direct_awards = {award for award, _ in refs if award in awards and is_wpo_459(award)}
+            awards = award_numbers(raw.get("NOAA Award Number(s)"))
+            exact_wpo_awards = {award for award, _ in refs if award in awards and is_wpo_459(award)}
+            funding_matches, funding_status, issues = check_funding(raw, entry, spark, exact_wpo_awards)
+            primary_awards = set().union(*(award_numbers(row.get("Award Number(s)"))
+                                           for row in funding_matches))
+            direct_awards = exact_wpo_awards & primary_awards
             assessment = (entry.get("substantive_research") or {}).get("funding_assessment") or {}
             non459 = bool(awards) and not any(is_wpo_459(award) for award in awards)
             source_project_refs = clean(assessment.get("publisher_attribution", ""))
@@ -554,7 +563,8 @@ def build(root, reach_root, spark_root, write_drafts=False):
                     status = "fast_track"
                 else:
                     status = "funding_attribution_review"
-            project = funding_matches[0] if len(funding_matches) == 1 else None
+            project = (funding_matches[0] if len(funding_matches) == 1
+                       and funding_status != "multiple_project_matches" else None)
             if project and raw.get("Suggested Parent Project", "").strip():
                 if norm_title(raw["Suggested Parent Project"]) != norm_title(project["Project Title"]):
                     issues.append("Source parent and current SPARK title differ; verify")
@@ -606,6 +616,9 @@ def build(root, reach_root, spark_root, write_drafts=False):
                 normalized.pop("Scout Discovery Rationale", None)
                 if not normalized.get("Principal Investigators", "").strip():
                     issues.append("PI attribution requires human verification; author names are not assumed to be PIs")
+                if funding_status == "multiple_project_matches":
+                    normalized["Suggested Parent Project"] = ""
+                    normalized["Proposed Project Title"] = ""
                 if project and not normalized.get("Suggested Parent Project", "").strip():
                     normalized["Suggested Parent Project"] = project["Project Title"]
                 if project and not normalized.get("Proposed Project Title", "").strip():
@@ -631,9 +644,11 @@ def build(root, reach_root, spark_root, write_drafts=False):
                     "reach_snapshot": reach_hash,
                     "sources_checked": evidence,
                     "funding_basis": ("Crossref/DataCite structured grant number(s) "
-                                      + raw.get("NOAA Award Number(s)", "") +
-                                      " independently matched to SPARK PRIMARY award field. "
-                                      "Human reviewer confirms exact funded project."),
+                                      + raw.get("NOAA Award Number(s)", "")
+                                      + ("; at least one exact WPO award matches the SPARK PRIMARY award field; other awards require their own verification. "
+                                         if funding_status == "multiple_project_matches" and direct_awards
+                                         else " independently matched to SPARK PRIMARY award field. ")
+                                      + "Human reviewer confirms exact funded project."),
                     "related_outputs_checked": "Initial monthly DOI verified independently of related-output expansion. Linked research must be tracked separately, never block intake.",
                     "notes": ["Quick intake: review original DOI before DOI-seeded research expansion",
                               "Funding context: " + funding_status,
