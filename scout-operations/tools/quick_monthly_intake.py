@@ -22,6 +22,7 @@ from decision_pipeline import build_index as shared_build_index, lookup as share
 from identity_disposition import decide as shared_disposition
 from reach_version_identity import version_links
 from wpo_awards import is_wpo_459
+from monthly_project_relevance import ProjectRelevance, corroborated_project, funding_references
 from reviewer_feedback_guard import known_feedback_by_doi, reviewer_hold_for_proposal
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -263,16 +264,6 @@ ORIGINAL_TERMINAL = {"no_action", "already_in_reach", "forwarded_to_hub",
                      "staged_for_hub_import", "metadata_update_forwarded", "human_metadata_needed"}
 
 
-def sufficient_wpo_evidence(row, entry):
-    assessment = (entry.get("substantive_research") or {}).get("funding_assessment") or {}
-    if assessment.get("same_project_verified") is not None:
-        return assessment["same_project_verified"] is True
-    # Exact structured output-level award and unique primary SPARK match.
-    # The caller has already screened ambiguity and explicit contradictions.
-    awards = AWARD.findall(row.get("NOAA Award Number(s)", ""))
-    return len(awards) == 1 and is_wpo_459(awards[0])
-
-
 def monthly_source_gate(row, doi, rationale, recovery_state):
     """Require exact registry identity and publication evidence before routing."""
     if (not row.get("Title", "").strip()
@@ -423,6 +414,12 @@ def build(root, reach_root, spark_root, write_drafts=False):
         if write_drafts:
             raise ValueError("Monthly intake blocked: public REACH source SHA differs from shared verified identity cache")
         shared_index=None
+    spark_details, detail_manifest_sha = gather_feed(spark_root, "", "agent-data/manifest.json", "details")
+    if (detail_manifest_sha != spark_hash
+            or len(spark_details) != len(spark)
+            or {r["Record ID"] for r in spark_details} != {r["Record ID"] for r in spark}):
+        raise ValueError("SPARK detail/index identities disagree")
+    relevance = ProjectRelevance(spark_details)
     preprint_watch=read_json(root / "scout-operations/preprint-watchlist.json")
     if preprint_watch.get("schema") != "reach-scout-preprint-watchlist-v1":
         raise ValueError("Unverified monthly preprint watchlist")
@@ -481,6 +478,26 @@ def build(root, reach_root, spark_root, write_drafts=False):
             prior_human_review=reviewer_hold_for_proposal(doi, reviewer_feedback)
             funding_matches, funding_status, funding_issues = check_funding(raw, entry, spark)
             issues = list(funding_issues)
+            refs = funding_references(doi, rationale)
+            awards = {award.upper() for award in AWARD.findall(raw.get("NOAA Award Number(s)", ""))}
+            direct_awards = {award for award, _ in refs if award in awards and is_wpo_459(award)}
+            assessment = (entry.get("substantive_research") or {}).get("funding_assessment") or {}
+            non459 = bool(awards) and not any(is_wpo_459(award) for award in awards)
+            source_project_refs = clean(assessment.get("publisher_attribution", ""))
+            ci_screen = (relevance.compare(raw, funding_matches, refs, source_project_refs)
+                         if non459 else None)
+            corroboration = (corroborated_project(doi, assessment, funding_matches, refs, relevance)
+                             if non459 else None)
+            if ci_screen is not None:
+                ci_screen["disposition"] = ("contradictory" if funding_status == "funding_anomaly"
+                                            else "independently_corroborated" if corroboration
+                                            else ci_screen["relevance"])
+                ci_screen["source_url"] = raw.get("Evidence URL", "")
+                ci_screen["funding_evidence_url"] = raw.get("Funding Evidence URL", "")
+                ci_screen["spark_manifest_url"] = (
+                    "https://github.com/PART-WPO/SPARK/blob/main/agent-data/manifest.json")
+                ci_screen["spark_manifest_sha256"] = spark_hash
+                ci_screen["corroborating_evidence"] = corroboration
             if identity_route == "already_in_reach":
                 status = "already_in_reach"
             elif identity_route == "reach_identity_review":
@@ -511,6 +528,13 @@ def build(root, reach_root, spark_root, write_drafts=False):
                 status = "prior_original_disposition"
             elif source_hold:
                 status = source_hold
+            elif non459 and not corroboration:
+                status = ("non459_attribution_research" if ci_screen["relevance"] == "plausible"
+                          else "non459_project_evidence_hold")
+                issues.append(ci_screen["question"])
+            elif not non459 and not direct_awards:
+                status = "direct_wpo_funding_unverified"
+                issues.append("Exact DOI registry funding evidence for the WPO 459 award is missing")
             elif recovery_gate == "required" and not set(missing_after_recovery) <= REVIEWABLE_GAPS:
                 status = "metadata_recovery_required"
                 issues.append("Critical metadata missing in API pull; Scout must document targeted exact-DOI and secondary-source recovery BEFORE preparing a Hub draft: " + ", ".join(missing_after_recovery))
@@ -526,7 +550,7 @@ def build(root, reach_root, spark_root, write_drafts=False):
                     status = "parent_attribution_review"
                 elif missing:
                     status = "metadata_review"
-                elif sufficient_wpo_evidence(raw, entry):
+                elif corroboration or (direct_awards and assessment.get("same_project_verified") is not False):
                     status = "fast_track"
                 else:
                     status = "funding_attribution_review"
@@ -544,6 +568,14 @@ def build(root, reach_root, spark_root, write_drafts=False):
             }.get(status)
             output = {"identity": "doi:" + doi, "cohort": entry["cohort"],
                       "status": status, "classification": classification, "api_funding_basis": funding_status,
+                      "verified_direct_wpo_awards": sorted(direct_awards),
+                      "non459_project_screen": ci_screen,
+                      "attribution_research_seed": ({
+                          "identity": key[1],
+                          "method": "original_project_attribution",
+                          "status": "prioritized_pending_eligibility_review",
+                          "source_batch_sha256": batch["sha256"],
+                      } if status == "non459_attribution_research" else None),
                       "funding_awards": raw.get("NOAA Award Number(s)", ""),
                       "reach_matches": found,
                       "shared_public_identity_result":shared["status"] if shared else "SOURCE_SHA_NOT_RECONCILED",
@@ -581,7 +613,13 @@ def build(root, reach_root, spark_root, write_drafts=False):
                 if project and not normalized.get("WPO Program", "").strip():
                     normalized["WPO Program"] = project.get("Managing WPO Program", "")
                 funding_source = raw.get("Funding Evidence URL", "")
-                evidence = [raw.get("Evidence URL", ""),
+                if direct_awards:
+                    funding_source = next(url for award, url in sorted(refs) if award in direct_awards)
+                    normalized["Funding Evidence URL"] = funding_source
+                elif corroboration:
+                    funding_source = corroboration["source_url"]
+                    normalized["Funding Evidence URL"] = funding_source
+                evidence = [raw.get("Evidence URL", ""), funding_source,
                             "https://github.com/PART-WPO/reach-dashboard/blob/main/agent-data/manifest.json",
                             "https://github.com/PART-WPO/SPARK/blob/main/agent-data/manifest.json"]
                 provenance = {
@@ -601,6 +639,11 @@ def build(root, reach_root, spark_root, write_drafts=False):
                               "Funding context: " + funding_status,
                               "PI attribution from authors not assumed; human review required."]
                 }
+                if corroboration:
+                    provenance["notes"].append("Independent attribution to " + corroboration["spark_record"]
+                                               + ": " + clean(corroboration["statement"]))
+                for award, url in sorted(refs):
+                    provenance["notes"].append("Registry award evidence: " + award + " " + url)
                 if funding_status == "multiple_project_matches":
                     for candidate in funding_matches:
                         provenance["notes"].append(

@@ -131,6 +131,27 @@ routing when unverifiable. The independent publication gate and exact
 24-column validation continue to run before public staging. See the
 [private Hub installation requirements](../integrations/DiscoveryHubMonthlySync.md).
 
+### Monthly funding gate
+
+Every new monthly harvest records each exact award with the DOI registry
+source that supplied it. A direct WPO referral requires a canonical OAR459 or
+OARX459 award in that output's own funding metadata. A non-459 award alone
+requires a separately documented, output-specific connection to a WPO-funded
+primary SPARK project. The public monthly triage funding assessment may record
+this as `same_project_verified: true` with `project_attribution_evidence`
+containing the exact `doi`, `award`, `spark_record`, independent public
+`source_url`, attributable `statement`, and `wpo_project_verified: true`.
+Use this evidence only after source review. The monthly gate verifies that
+the award, DOI, and current primary SPARK record agree.
+
+The quick-intake report records project references, matched phrases,
+TF-IDF cosine similarity, missing abstracts, and all potential parents.
+Similarity ranks plausible research seeds and never authorizes referral.
+A score of 0.12 is a provisional research-priority threshold only.
+Weak, contradictory and insufficient-metadata cases remain traceable.
+Related-output discovery remains a separate method with its own eligibility
+checks. No task is dispatched from this report.
+
 ## November 2 — monthly reviewer-story parity with historical discovery
 
 Every future **Monthly API** candidate must give a reviewer the same substantive plain-English investigation content already captured in Historical DataCite cases, *before* producing any new Scout feed draft. The strict 24-column format is unchanged; write these as individually labeled lines in **Scout Discovery Rationale**:

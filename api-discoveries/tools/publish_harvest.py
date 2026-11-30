@@ -32,6 +32,7 @@ def merge_record(records):
     x["projects"]=sorted(set(p for r in records for p in r.get("projects",[])))
     x["sources"]=sorted(set(r["src"] for r in records))
     x["evidence_urls"]=sorted(set(r["evidence"] for r in records))
+    x["funding_references"] = sorted({(r["award"], r["evidence"]) for r in records})
     x["date_bases"]=sorted(set(r["date_basis"] for r in records))
     x["version_relationship"] = any(r.get("version_relationship") for r in records)
     x["output_aliases"] = sorted({r["output_alias"] for r in records
@@ -60,6 +61,8 @@ def output_row(x,mode,month,run):
             "API date basis: "+", ".join(x["date_bases"]),
             "API funding basis: Exact structured award number(s) in API funding metadata.",
             "Scout verification: Not started",
+            *(f"API exact funding reference: {award} {url}"
+              for award, url in x.get("funding_references", [])),
             "API candidate only; Scout must verify the original before human review.",
             *("API output alias: " + alias for alias in x.get("output_aliases", [])
               if alias.casefold() != canonical.casefold()),

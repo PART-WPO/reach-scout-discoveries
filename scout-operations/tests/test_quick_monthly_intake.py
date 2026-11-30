@@ -115,6 +115,11 @@ class MonthlyRoutingIntegrationTests(unittest.TestCase):
 
         award = "NA22OAR4590179"
         project = {"Record ID": "spark-1", "Award Number(s)": award, "Project Title": "Project"}
+        ci_award = "NA20OAR4320278"
+        ci_project = {"Record ID": "spark-ci", "Award Number(s)": ci_award,
+                      "Project Title": "Mountain radar calibration",
+                      "Project Goal": "Improve mountain radar calibration",
+                      "Research Keywords": "mountain radar", "Managing WPO Program": "Test WPO program"}
         variants = [
             ("full", {}, {}, "NEW CANDIDATE"),
             ("abstract-gap", {"Brief Abstract": ""}, {}, "NEEDS INVESTIGATION"),
@@ -127,6 +132,17 @@ class MonthlyRoutingIntegrationTests(unittest.TestCase):
             ("alias", {}, {}, None),
             ("contradiction", {}, {"funding_assessment": {"reason": "objectives differ"}}, None),
             ("no-date", {"Publication Date": ""}, {}, None),
+            ("no-proof", {}, {}, None),
+            ("ci-plausible", {"Title": "Mountain radar calibration measurements"}, {}, None),
+            ("ci-missing-abstract", {"Brief Abstract": ""}, {}, None),
+            ("ci-corroborated", {}, {"funding_assessment": {
+                "same_project_verified": True,
+                "project_attribution_evidence": {
+                    "doi": "10.1234/ci-corroborated", "award": ci_award, "spark_record": "spark-ci",
+                    "source_url": "https://publisher.example/ci-corroborated",
+                    "statement": "The article reports a deliverable of this WPO-funded project.",
+                    "wpo_project_verified": True,
+                }}}, "NEW CANDIDATE"),
             ("bad-source", {"Funding Evidence URL": "https://example.org/unsupported"}, {}, None),
         ]
         rows, entries = [], []
@@ -138,12 +154,14 @@ class MonthlyRoutingIntegrationTests(unittest.TestCase):
             note = {"preprint": "\nAPI publication status: Preprint",
                     "version": "\nAPI explicit version relationship: present",
                     "alias": "\nAPI output alias: https://example.org/publication"}.get(name, "")
+            source_award = ci_award if name.startswith("ci-") else award
+            proof = "" if name == "no-proof" else "\nAPI exact funding reference: " + source_award + " " + source
             rows.append({"DOI": doi, "Title": "Fixture study " + name, "Output Type": "1",
                          "Publication Date": "2026-11-17", "Authors / PI": "Researcher",
                          "Brief Abstract": "Available abstract of this test fixture.",
                          "Output URL": "https://doi.org/" + doi, "Evidence URL": source,
-                         "Funding Evidence URL": source, "NOAA Award Number(s)": award,
-                         "Scout Discovery Rationale": "API date basis: " + basis + note, **changes})
+                         "Funding Evidence URL": source, "NOAA Award Number(s)": source_award,
+                         "Scout Discovery Rationale": "API date basis: " + basis + proof + note, **changes})
             entries.append({"source_batch_id": "2026-12-01-monthly-api-2026-11-part001",
                             "identity": "doi:" + doi, "cohort": "2026-11",
                             "status": "awaiting_research", "substantive_research": research})
@@ -186,19 +204,19 @@ class MonthlyRoutingIntegrationTests(unittest.TestCase):
                     }]}
                 return no_match
 
-            with (patch.object(intake, "load_external", return_value=([], [], [project], digest, digest)),
+            with (patch.object(intake, "load_external", return_value=([], [], [project, ci_project], digest, digest)),
                   patch.object(intake, "shared_build_index", return_value=index),
                   patch.object(intake, "shared_lookup", side_effect=lookup),
                   patch.object(intake, "shared_disposition", return_value={
                       "disposition": "NO_PUBLIC_IDENTITY_MATCH", "explicit_version_family": None}),
-                  patch.object(intake, "gather_feed", return_value=([], digest)),
+                  patch.object(intake, "gather_feed", side_effect=lambda *args: ([project, ci_project] if args[-1] == "details" else [], digest)),
                   patch.object(intake, "reviewer_hold_for_proposal",
                                side_effect=lambda doi, _: {} if doi.endswith("/reviewed") else None)):
                 report = intake.build(root, root, root, write_drafts=True)
                 by_name = {o["identity"].split("/")[-1]: o for o in report["originals"]}
                 for name, _, _, expected in variants:
                     self.assertEqual(by_name[name]["classification"], expected, name)
-                self.assertEqual(len(report["draft_paths_created"]), 3)
+                self.assertEqual(len(report["draft_paths_created"]), 4)
                 for path in report["draft_paths_created"]:
                     row = intake.rows_from_csv(root / path)[0]
                     self.assertEqual(len(row), 24)
@@ -206,6 +224,10 @@ class MonthlyRoutingIntegrationTests(unittest.TestCase):
                 self.assertEqual(by_name["reviewed"]["status"], "prior_human_review_requires_reconciliation")
                 self.assertEqual(by_name["alias"]["status"], "alternate_identity_review")
                 self.assertEqual(by_name["registry-only"]["status"], "unverified_publication")
+                self.assertEqual(by_name["no-proof"]["status"], "direct_wpo_funding_unverified")
+                self.assertEqual(by_name["ci-plausible"]["status"], "non459_attribution_research")
+                self.assertEqual(by_name["ci-missing-abstract"]["non459_project_screen"]["relevance"],
+                                 "insufficient_metadata")
                 replay = intake.build(root, root, root, write_drafts=True)
                 self.assertEqual(replay["draft_paths_created"], [])
 
@@ -231,7 +253,7 @@ class MonthlyRoutingIntegrationTests(unittest.TestCase):
                 })
                 promotion.promote()
                 first = {p.name: p.read_bytes() for p in batches.glob("*.csv")}
-                self.assertEqual(len(first), 3)
+                self.assertEqual(len(first), 4)
                 promotion.promote()
                 self.assertEqual(first, {p.name: p.read_bytes() for p in batches.glob("*.csv")})
 
