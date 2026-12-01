@@ -33,22 +33,22 @@
     "seed_relevance_priority_ready": true,
     "unresolved_followups": 58
   },
-  "mode": "historical_crossref_triage",
+  "mode": "monthly_api_triage",
   "monthly_api": {
     "independent_expansion_leads_pending": 0,
-    "initial_cases": 0,
+    "initial_cases": 11,
     "original_decisions_due": 0,
     "originals_for_final_checks": 0,
     "pending_metadata_blockers_including_originals": 0,
-    "raw_records": 13,
-    "recorded_received": 13,
-    "remaining_or_untracked": 0,
+    "raw_records": 24,
+    "recorded_received": 24,
+    "remaining_or_untracked": 11,
     "research_completed": 13,
     "unresolved_followups": 0
   },
   "note": "Future follow-up dates do not clear API research. Make bounded distinct-source checks now; use documented early-retry exceptions as needed. An unavailable or invalid Hub metadata-needed handoff remains outstanding. This selector does NOT conduct research, verify human approval, or launch Scout.",
-  "phase": "post_bulk_identity_triage",
-  "reason": "The historical Crossref DOI identity screen is complete: 438 verified public REACH identities can skip repeated original funding searches; 52 require narrow version/identity checks; 124 index-negative originals need Scout queue and WPO-funding investigation. Formal original case completion and separate DOI-seeded expansions remain independent. Related-output exploration is now relevance-ranked: 438 known WPO catalog seeds may receive targeted expansion; 174 require WPO project-scope checks first; 2 are reversibly deferred pending new attribution evidence. All original/expansion histories remain open and unchanged.",
+  "phase": "initial_research",
+  "reason": "Monthly API records need first-pass, output-specific investigation",
   "schema": "reach-scout-workstream-v1",
   "switch_policy": "monthly original decisions > monthly expansion > historical Crossref original dedup + seed expansion > historical DataCite > attribution follow-ups > normal SPARK discovery"
 }
