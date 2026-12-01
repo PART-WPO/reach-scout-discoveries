@@ -96,6 +96,13 @@ def read_batches(root=ROOT):
         if str(p.relative_to(root)).replace("\\", "/") not in old)
     return paths
 
+def project_attribution_holds(root):
+    from monthly_project_relevance import pending_project_attribution
+
+    path = root / "scout-operations/monthly-triage.json"
+    return pending_project_attribution(json.loads(path.read_text())) if path.exists() else {}
+
+
 def verify(root=ROOT, fetch_crossref=crossref, fetch_datacite=datacite,
            now=None, fetch_reach=fetch_reach_index, paths=None):
     now = now or dt.datetime.now(dt.timezone.utc).isoformat()
@@ -105,6 +112,7 @@ def verify(root=ROOT, fetch_crossref=crossref, fetch_datacite=datacite,
     # cannot return as NEW after earlier DOI versions leave the watchlist.
     linked = version_links(root)
     staged_dois = public_staged_dois(root)
+    funding_holds = project_attribution_holds(root)
     reach_index = None
     reach_index_error = None
     reach_index_checked = False
@@ -148,7 +156,11 @@ def verify(root=ROOT, fetch_crossref=crossref, fetch_datacite=datacite,
                     and row.get("Source Run ID", "").startswith("REACH-SCOUT-MONTHLY-FAST-")
                     and class_text in {"NEW CANDIDATE", "NEEDS INVESTIGATION"}
                 )
-                if doi in staged_dois and ("NEW CANDIDATE" in class_text or new_monthly_original):
+                if doi in funding_holds and ("NEW CANDIDATE" in class_text
+                                             or "NEEDS INVESTIGATION" in class_text):
+                    status = "funding_attribution_hold"
+                    reason = "Documented exact-DOI WPO project attribution hold is unresolved"
+                elif doi in staged_dois and ("NEW CANDIDATE" in class_text or new_monthly_original):
                     status = "identity_hold"
                     reason = ("DOI already exists in public Scout candidate batches; "
                               "a prior Hub decision is private and must not be inferred. "

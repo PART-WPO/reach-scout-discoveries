@@ -22,7 +22,8 @@ from decision_pipeline import build_index as shared_build_index, lookup as share
 from identity_disposition import decide as shared_disposition
 from reach_version_identity import version_links
 from wpo_awards import is_wpo_459
-from monthly_project_relevance import ProjectRelevance, corroborated_project, funding_references
+from monthly_project_relevance import (ProjectRelevance, corroborated_project, funding_references,
+                                       pending_project_attribution)
 from reviewer_feedback_guard import known_feedback_by_doi, reviewer_hold_for_proposal
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -413,6 +414,7 @@ def build(root, reach_root, spark_root, write_drafts=False, cohort=None):
     from prepare_batch import prepare
     source = read_json(root / "api-discoveries/manifest.json")
     ledger = read_json(root / "scout-operations/monthly-triage.json")
+    attribution_holds = pending_project_attribution(ledger)
     reach_index, reach_details, spark, reach_hash, spark_hash = load_external(reach_root, spark_root)
     # Read-only shared DOI/URL/title index for all five discovery lanes.
     # A stale REACH source must not certify a newly screened candidate.
@@ -533,9 +535,9 @@ def build(root, reach_root, spark_root, write_drafts=False, cohort=None):
                 issues.append("Existing or explicit DOI version relationship requires reconciliation before staging")
             elif alias_overlap or norm_url(raw.get("Output URL", "")) in existing_urls:
                 status = "alternate_identity_review"
-            elif (entry.get("funding_attribution_hold") or {}).get("status") == "pending_independent_project_evidence":
+            elif doi in attribution_holds:
                 status = "wpo_project_attribution_pending"
-                issues.append(entry["funding_attribution_hold"]["reason"])
+                issues.append(attribution_holds[doi]["reason"])
             elif funding_status in {"funding_anomaly", "unmatched_primary_award"}:
                 status = "funding_exception"
             elif key[1] in terminal_identities:
@@ -585,7 +587,7 @@ def build(root, reach_root, spark_root, write_drafts=False, cohort=None):
                       "status": status, "classification": classification, "api_funding_basis": funding_status,
                       "verified_direct_wpo_awards": sorted(direct_awards),
                       "non459_project_screen": ci_screen,
-                      "funding_attribution_hold": entry.get("funding_attribution_hold"),
+                      "funding_attribution_hold": attribution_holds.get(doi),
                       "attribution_research_seed": ({
                           "identity": key[1],
                           "method": "original_project_attribution",
