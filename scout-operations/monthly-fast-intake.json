@@ -3,569 +3,15 @@
   "policy": "Monthly originals first; lightweight PRIMARY award provenance check and full snapshot-backed REACH/Scout duplicate screening. API grant metadata is strong review evidence, not human approval or project-level proof.",
   "reach_snapshot_sha256": "8ad9e8e20cfc3953487463d4d3bb98eb2e64da2531877274a3e79d559df32f61",
   "spark_snapshot_sha256": "63ca61f00b43bcb42caa1b04af4f6fb6b10ec990c938cd50e24f1380c6cc480d",
-  "source_monthly_records": 24,
+  "source_monthly_records": 11,
   "counts": {
-    "funding_exception": 1,
-    "already_in_reach": 7,
-    "staged_in_scout_feed": 1,
-    "preprint_watchlist_hold": 2,
-    "cross_cohort_version_review": 8,
     "wpo_project_attribution_pending": 1,
     "non459_project_evidence_hold": 2,
     "already_in_scout_or_inbox": 1,
-    "fast_track": 1
+    "staged_in_scout_feed": 1,
+    "cross_cohort_version_review": 6
   },
   "originals": [
-    {
-      "identity": "doi:10.1002/qj.70325",
-      "cohort": "2026-10",
-      "status": "funding_exception",
-      "classification": null,
-      "api_funding_basis": "funding_anomaly",
-      "verified_direct_wpo_awards": [],
-      "non459_project_screen": {
-        "projects": [
-          {
-            "project_id": "spark-000355",
-            "project_title": "Demonstrate and Expand a 21st Century Radar, Modeling, and Decision Support System to Improve Environmental Equity and Resilience to Extreme Precipitation in a Mountainous, West-Coast, Urban Area: Phase 2 of the Advanced Quantitative Precipitation Information (AQPI) System",
-            "tfidf_cosine": 0.0642,
-            "matched_phrases": [],
-            "matched_terms": [
-              "aqpi",
-              "extreme",
-              "current",
-              "can",
-              "these",
-              "observations",
-              "improve",
-              "prediction"
-            ],
-            "exact_project_reference": false
-          }
-        ],
-        "ambiguous_parent": false,
-        "abstract_present": true,
-        "relevance": "weak",
-        "funding_references": [],
-        "question": "Which exact output source, if any, attributes this work to the specific WPO-funded SPARK project?",
-        "disposition": "contradictory",
-        "source_url": "https://api.crossref.org/works/10.1002/qj.70325",
-        "funding_evidence_url": "https://api.crossref.org/works/10.1002/qj.70325",
-        "spark_manifest_url": "https://github.com/PART-WPO/SPARK/blob/main/agent-data/manifest.json",
-        "spark_manifest_sha256": "63ca61f00b43bcb42caa1b04af4f6fb6b10ec990c938cd50e24f1380c6cc480d",
-        "corroborating_evidence": null
-      },
-      "funding_attribution_hold": null,
-      "attribution_research_seed": null,
-      "funding_awards": "NA20OAR4320278",
-      "reach_matches": [],
-      "shared_public_identity_result": "NO_PUBLIC_IDENTITY_MATCH",
-      "shared_public_disposition": "NO_PUBLIC_IDENTITY_MATCH",
-      "shared_preprint_family": {
-        "is_original_preprint": false,
-        "preprint_dois": [],
-        "official_published_doi_leads": []
-      },
-      "shared_identity_route": "no_public_identity_match",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
-      "prior_authenticated_human_review": false,
-      "metadata_missing": [],
-      "metadata_recovery_state": "not_needed",
-      "metadata_recovery_checks": 0,
-      "exceptions": [
-        "Explicit conflicting funded-project attribution requires human investigation"
-      ],
-      "source_batch_id": "2026-11-01-monthly-api-2026-10-primary-only-part001",
-      "review_feed_status": "NOT_STAGED",
-      "private_hub_import": "NOT_VERIFIED",
-      "expansion_required_before_intake": false
-    },
-    {
-      "identity": "doi:10.1016/j.pdisas.2026.100696",
-      "cohort": "2026-10",
-      "status": "already_in_reach",
-      "classification": null,
-      "api_funding_basis": "primary_award_matched",
-      "verified_direct_wpo_awards": [],
-      "non459_project_screen": null,
-      "funding_attribution_hold": null,
-      "attribution_research_seed": null,
-      "funding_awards": "NA22OAR4590187",
-      "reach_matches": [
-        {
-          "reach_id": "reach-000805",
-          "match_basis": "exact_doi"
-        }
-      ],
-      "shared_public_identity_result": "CONFIRMED_PUBLIC_REACH_IDENTITY",
-      "shared_public_disposition": "EXISTING_IN_REACH",
-      "shared_preprint_family": {
-        "is_original_preprint": false,
-        "preprint_dois": [],
-        "official_published_doi_leads": []
-      },
-      "shared_identity_route": "already_in_reach",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
-      "prior_authenticated_human_review": false,
-      "metadata_missing": [],
-      "metadata_recovery_state": "resolved",
-      "metadata_recovery_checks": 2,
-      "exceptions": [],
-      "source_batch_id": "2026-11-01-monthly-api-2026-10-primary-only-part001",
-      "review_feed_status": "MANIFEST_PUBLISHED",
-      "private_hub_import": "NOT_VERIFIED",
-      "expansion_required_before_intake": false
-    },
-    {
-      "identity": "doi:10.1080/01431161.2026.2749622",
-      "cohort": "2026-10",
-      "status": "staged_in_scout_feed",
-      "classification": null,
-      "api_funding_basis": "multiple_project_matches",
-      "verified_direct_wpo_awards": [],
-      "non459_project_screen": null,
-      "funding_attribution_hold": null,
-      "attribution_research_seed": null,
-      "funding_awards": "NA22OAR4590512, NA23OAR4590387, NA23OAR4590388",
-      "reach_matches": [],
-      "shared_public_identity_result": "IN_PUBLIC_SCOUT_QUEUE",
-      "shared_public_disposition": "EXISTING_PUBLIC_SCOUT_CANDIDATE",
-      "shared_preprint_family": {
-        "is_original_preprint": false,
-        "preprint_dois": [],
-        "official_published_doi_leads": []
-      },
-      "shared_identity_route": "already_in_scout_or_inbox",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
-      "prior_authenticated_human_review": false,
-      "metadata_missing": [],
-      "metadata_recovery_state": "resolved",
-      "metadata_recovery_checks": 3,
-      "exceptions": [
-        "Check award-specific parent projects; do not assign one arbitrarily"
-      ],
-      "source_batch_id": "2026-11-01-monthly-api-2026-10-primary-only-part001",
-      "review_feed_status": "MANIFEST_PUBLISHED",
-      "private_hub_import": "NOT_VERIFIED",
-      "expansion_required_before_intake": false
-    },
-    {
-      "identity": "doi:10.1088/2515-7620/aeaad2",
-      "cohort": "2026-10",
-      "status": "already_in_reach",
-      "classification": null,
-      "api_funding_basis": "primary_award_matched",
-      "verified_direct_wpo_awards": [],
-      "non459_project_screen": null,
-      "funding_attribution_hold": null,
-      "attribution_research_seed": null,
-      "funding_awards": "NA24OARX459C0015",
-      "reach_matches": [
-        {
-          "reach_id": "reach-000488",
-          "match_basis": "exact_doi"
-        }
-      ],
-      "shared_public_identity_result": "CONFIRMED_PUBLIC_REACH_IDENTITY",
-      "shared_public_disposition": "EXISTING_IN_REACH",
-      "shared_preprint_family": {
-        "is_original_preprint": false,
-        "preprint_dois": [],
-        "official_published_doi_leads": []
-      },
-      "shared_identity_route": "already_in_reach",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
-      "prior_authenticated_human_review": false,
-      "metadata_missing": [],
-      "metadata_recovery_state": "not_needed",
-      "metadata_recovery_checks": 0,
-      "exceptions": [],
-      "source_batch_id": "2026-11-01-monthly-api-2026-10-primary-only-part001",
-      "review_feed_status": "MANIFEST_PUBLISHED",
-      "private_hub_import": "NOT_VERIFIED",
-      "expansion_required_before_intake": false
-    },
-    {
-      "identity": "doi:10.1175/aies-d-26-0004.1",
-      "cohort": "2026-10",
-      "status": "already_in_reach",
-      "classification": null,
-      "api_funding_basis": "primary_award_matched",
-      "verified_direct_wpo_awards": [],
-      "non459_project_screen": null,
-      "funding_attribution_hold": null,
-      "attribution_research_seed": null,
-      "funding_awards": "NA22OAR4590530",
-      "reach_matches": [
-        {
-          "reach_id": "reach-000538",
-          "match_basis": "exact_doi"
-        }
-      ],
-      "shared_public_identity_result": "CONFIRMED_PUBLIC_REACH_IDENTITY",
-      "shared_public_disposition": "EXISTING_IN_REACH",
-      "shared_preprint_family": {
-        "is_original_preprint": false,
-        "preprint_dois": [],
-        "official_published_doi_leads": []
-      },
-      "shared_identity_route": "already_in_reach",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
-      "prior_authenticated_human_review": false,
-      "metadata_missing": [],
-      "metadata_recovery_state": "not_needed",
-      "metadata_recovery_checks": 0,
-      "exceptions": [],
-      "source_batch_id": "2026-11-01-monthly-api-2026-10-primary-only-part001",
-      "review_feed_status": "MANIFEST_PUBLISHED",
-      "private_hub_import": "NOT_VERIFIED",
-      "expansion_required_before_intake": false
-    },
-    {
-      "identity": "doi:10.1175/waf-d-25-0044.1",
-      "cohort": "2026-10",
-      "status": "already_in_reach",
-      "classification": null,
-      "api_funding_basis": "primary_award_matched",
-      "verified_direct_wpo_awards": [],
-      "non459_project_screen": null,
-      "funding_attribution_hold": null,
-      "attribution_research_seed": null,
-      "funding_awards": "NA19OAR4590138",
-      "reach_matches": [
-        {
-          "reach_id": "reach-000530",
-          "match_basis": "exact_doi"
-        }
-      ],
-      "shared_public_identity_result": "CONFIRMED_PUBLIC_REACH_IDENTITY",
-      "shared_public_disposition": "EXISTING_IN_REACH",
-      "shared_preprint_family": {
-        "is_original_preprint": false,
-        "preprint_dois": [],
-        "official_published_doi_leads": []
-      },
-      "shared_identity_route": "already_in_reach",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
-      "prior_authenticated_human_review": false,
-      "metadata_missing": [],
-      "metadata_recovery_state": "not_needed",
-      "metadata_recovery_checks": 0,
-      "exceptions": [],
-      "source_batch_id": "2026-11-01-monthly-api-2026-10-primary-only-part001",
-      "review_feed_status": "MANIFEST_PUBLISHED",
-      "private_hub_import": "NOT_VERIFIED",
-      "expansion_required_before_intake": false
-    },
-    {
-      "identity": "doi:10.1175/waf-d-26-0084.1",
-      "cohort": "2026-10",
-      "status": "already_in_reach",
-      "classification": null,
-      "api_funding_basis": "primary_award_matched",
-      "verified_direct_wpo_awards": [],
-      "non459_project_screen": null,
-      "funding_attribution_hold": null,
-      "attribution_research_seed": null,
-      "funding_awards": "NA22OAR4590522",
-      "reach_matches": [
-        {
-          "reach_id": "reach-000584",
-          "match_basis": "exact_doi"
-        }
-      ],
-      "shared_public_identity_result": "CONFIRMED_PUBLIC_REACH_IDENTITY",
-      "shared_public_disposition": "EXISTING_IN_REACH",
-      "shared_preprint_family": {
-        "is_original_preprint": false,
-        "preprint_dois": [],
-        "official_published_doi_leads": []
-      },
-      "shared_identity_route": "already_in_reach",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
-      "prior_authenticated_human_review": false,
-      "metadata_missing": [],
-      "metadata_recovery_state": "not_needed",
-      "metadata_recovery_checks": 0,
-      "exceptions": [],
-      "source_batch_id": "2026-11-01-monthly-api-2026-10-primary-only-part001",
-      "review_feed_status": "MANIFEST_PUBLISHED",
-      "private_hub_import": "NOT_VERIFIED",
-      "expansion_required_before_intake": false
-    },
-    {
-      "identity": "doi:10.3390/rs18193383",
-      "cohort": "2026-10",
-      "status": "already_in_reach",
-      "classification": null,
-      "api_funding_basis": "primary_award_matched",
-      "verified_direct_wpo_awards": [],
-      "non459_project_screen": null,
-      "funding_attribution_hold": null,
-      "attribution_research_seed": null,
-      "funding_awards": "NA22OAR4590179",
-      "reach_matches": [
-        {
-          "reach_id": "reach-000418",
-          "match_basis": "exact_doi"
-        }
-      ],
-      "shared_public_identity_result": "CONFIRMED_PUBLIC_REACH_IDENTITY",
-      "shared_public_disposition": "EXISTING_IN_REACH",
-      "shared_preprint_family": {
-        "is_original_preprint": false,
-        "preprint_dois": [],
-        "official_published_doi_leads": []
-      },
-      "shared_identity_route": "already_in_reach",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
-      "prior_authenticated_human_review": false,
-      "metadata_missing": [],
-      "metadata_recovery_state": "not_needed",
-      "metadata_recovery_checks": 0,
-      "exceptions": [],
-      "source_batch_id": "2026-11-01-monthly-api-2026-10-primary-only-part001",
-      "review_feed_status": "MANIFEST_PUBLISHED",
-      "private_hub_import": "NOT_VERIFIED",
-      "expansion_required_before_intake": false
-    },
-    {
-      "identity": "doi:10.5194/egusphere-2026-4928",
-      "cohort": "2026-10",
-      "status": "preprint_watchlist_hold",
-      "classification": null,
-      "api_funding_basis": "funding_anomaly",
-      "verified_direct_wpo_awards": [],
-      "non459_project_screen": null,
-      "funding_attribution_hold": null,
-      "attribution_research_seed": null,
-      "funding_awards": "NA22OAR4590118",
-      "reach_matches": [],
-      "shared_public_identity_result": "NO_PUBLIC_IDENTITY_MATCH",
-      "shared_public_disposition": "PREPRINT_WATCHLIST_HOLD",
-      "shared_preprint_family": {
-        "is_original_preprint": true,
-        "preprint_dois": [
-          "10.5194/egusphere-2026-4928"
-        ],
-        "official_published_doi_leads": []
-      },
-      "shared_identity_route": "no_public_identity_match",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
-      "prior_authenticated_human_review": false,
-      "metadata_missing": [],
-      "metadata_recovery_state": "not_needed",
-      "metadata_recovery_checks": 0,
-      "exceptions": [
-        "Explicit conflicting funded-project attribution requires human investigation",
-        "Preprint DOI stays in the monthly Watchlist, not the Discovery Hub. A separately verified official journal DOI must complete normal REACH/Scout identity, funding, and metadata review."
-      ],
-      "source_batch_id": "2026-11-01-monthly-api-2026-10-primary-only-part001",
-      "review_feed_status": "NOT_STAGED",
-      "private_hub_import": "NOT_VERIFIED",
-      "expansion_required_before_intake": false
-    },
-    {
-      "identity": "doi:10.5194/egusphere-2026-5876",
-      "cohort": "2026-10",
-      "status": "preprint_watchlist_hold",
-      "classification": null,
-      "api_funding_basis": "primary_award_matched",
-      "verified_direct_wpo_awards": [],
-      "non459_project_screen": null,
-      "funding_attribution_hold": null,
-      "attribution_research_seed": null,
-      "funding_awards": "NA21OAR4590208",
-      "reach_matches": [],
-      "shared_public_identity_result": "IN_PUBLIC_SCOUT_QUEUE",
-      "shared_public_disposition": "PREPRINT_WATCHLIST_HOLD",
-      "shared_preprint_family": {
-        "is_original_preprint": true,
-        "preprint_dois": [
-          "10.5194/egusphere-2026-5876"
-        ],
-        "official_published_doi_leads": []
-      },
-      "shared_identity_route": "already_in_scout_or_inbox",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
-      "prior_authenticated_human_review": false,
-      "metadata_missing": [],
-      "metadata_recovery_state": "not_needed",
-      "metadata_recovery_checks": 0,
-      "exceptions": [
-        "Preprint DOI stays in the monthly Watchlist, not the Discovery Hub. A separately verified official journal DOI must complete normal REACH/Scout identity, funding, and metadata review."
-      ],
-      "source_batch_id": "2026-11-01-monthly-api-2026-10-primary-only-part001",
-      "review_feed_status": "NOT_STAGED",
-      "private_hub_import": "NOT_VERIFIED",
-      "expansion_required_before_intake": false
-    },
-    {
-      "identity": "doi:10.5194/tc-20-5973-2026",
-      "cohort": "2026-10",
-      "status": "already_in_reach",
-      "classification": null,
-      "api_funding_basis": "primary_award_matched",
-      "verified_direct_wpo_awards": [],
-      "non459_project_screen": null,
-      "funding_attribution_hold": null,
-      "attribution_research_seed": null,
-      "funding_awards": "NA25OARX459C0342-T1-01",
-      "reach_matches": [
-        {
-          "reach_id": "reach-001263",
-          "match_basis": "exact_doi"
-        }
-      ],
-      "shared_public_identity_result": "CONFIRMED_PUBLIC_REACH_IDENTITY",
-      "shared_public_disposition": "EXISTING_IN_REACH",
-      "shared_preprint_family": {
-        "is_original_preprint": false,
-        "preprint_dois": [
-          "10.5194/egusphere-2025-3884"
-        ],
-        "official_published_doi_leads": []
-      },
-      "shared_identity_route": "already_in_reach",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
-      "prior_authenticated_human_review": false,
-      "metadata_missing": [],
-      "metadata_recovery_state": "not_needed",
-      "metadata_recovery_checks": 0,
-      "exceptions": [],
-      "source_batch_id": "2026-11-01-monthly-api-2026-10-primary-only-part001",
-      "review_feed_status": "MANIFEST_PUBLISHED",
-      "private_hub_import": "NOT_VERIFIED",
-      "expansion_required_before_intake": false
-    },
-    {
-      "identity": "doi:10.5281/zenodo.23289230",
-      "cohort": "2026-10",
-      "status": "cross_cohort_version_review",
-      "classification": null,
-      "api_funding_basis": "primary_award_matched",
-      "verified_direct_wpo_awards": [],
-      "non459_project_screen": {
-        "projects": [
-          {
-            "project_id": "spark-000395",
-            "project_title": "Enhancing the Realism of MOM6-SIS2 Simulations with Ocean Tides",
-            "tfidf_cosine": 0.3056,
-            "matched_phrases": [],
-            "matched_terms": [
-              "tidally",
-              "tides",
-              "forced",
-              "baroclinic",
-              "mom6",
-              "horizontal",
-              "grid",
-              "level"
-            ],
-            "exact_project_reference": false
-          }
-        ],
-        "ambiguous_parent": false,
-        "abstract_present": true,
-        "relevance": "plausible",
-        "funding_references": [],
-        "question": "Which exact output source, if any, attributes this work to the specific WPO-funded SPARK project?",
-        "disposition": "plausible",
-        "source_url": "https://api.datacite.org/dois/10.5281/zenodo.23289230",
-        "funding_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.23289230",
-        "spark_manifest_url": "https://github.com/PART-WPO/SPARK/blob/main/agent-data/manifest.json",
-        "spark_manifest_sha256": "63ca61f00b43bcb42caa1b04af4f6fb6b10ec990c938cd50e24f1380c6cc480d",
-        "corroborating_evidence": null
-      },
-      "funding_attribution_hold": null,
-      "attribution_research_seed": null,
-      "funding_awards": "NA22OAR0110487",
-      "reach_matches": [],
-      "shared_public_identity_result": "NO_PUBLIC_IDENTITY_MATCH",
-      "shared_public_disposition": "NO_PUBLIC_IDENTITY_MATCH",
-      "shared_preprint_family": {
-        "is_original_preprint": false,
-        "preprint_dois": [],
-        "official_published_doi_leads": []
-      },
-      "shared_identity_route": "no_public_identity_match",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
-      "prior_authenticated_human_review": false,
-      "metadata_missing": [],
-      "metadata_recovery_state": "not_needed",
-      "metadata_recovery_checks": 0,
-      "exceptions": [
-        "Existing or explicit DOI version relationship requires reconciliation before staging"
-      ],
-      "source_batch_id": "2026-11-01-monthly-api-2026-10-primary-only-part001",
-      "review_feed_status": "NOT_STAGED",
-      "private_hub_import": "NOT_VERIFIED",
-      "expansion_required_before_intake": false
-    },
-    {
-      "identity": "doi:10.5281/zenodo.23289231",
-      "cohort": "2026-10",
-      "status": "cross_cohort_version_review",
-      "classification": null,
-      "api_funding_basis": "primary_award_matched",
-      "verified_direct_wpo_awards": [],
-      "non459_project_screen": {
-        "projects": [
-          {
-            "project_id": "spark-000395",
-            "project_title": "Enhancing the Realism of MOM6-SIS2 Simulations with Ocean Tides",
-            "tfidf_cosine": 0.3056,
-            "matched_phrases": [],
-            "matched_terms": [
-              "tidally",
-              "tides",
-              "forced",
-              "baroclinic",
-              "mom6",
-              "horizontal",
-              "grid",
-              "level"
-            ],
-            "exact_project_reference": false
-          }
-        ],
-        "ambiguous_parent": false,
-        "abstract_present": true,
-        "relevance": "plausible",
-        "funding_references": [],
-        "question": "Which exact output source, if any, attributes this work to the specific WPO-funded SPARK project?",
-        "disposition": "plausible",
-        "source_url": "https://api.datacite.org/dois/10.5281/zenodo.23289231",
-        "funding_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.23289231",
-        "spark_manifest_url": "https://github.com/PART-WPO/SPARK/blob/main/agent-data/manifest.json",
-        "spark_manifest_sha256": "63ca61f00b43bcb42caa1b04af4f6fb6b10ec990c938cd50e24f1380c6cc480d",
-        "corroborating_evidence": null
-      },
-      "funding_attribution_hold": null,
-      "attribution_research_seed": null,
-      "funding_awards": "NA22OAR0110487",
-      "reach_matches": [],
-      "shared_public_identity_result": "NO_PUBLIC_IDENTITY_MATCH",
-      "shared_public_disposition": "NO_PUBLIC_IDENTITY_MATCH",
-      "shared_preprint_family": {
-        "is_original_preprint": false,
-        "preprint_dois": [],
-        "official_published_doi_leads": []
-      },
-      "shared_identity_route": "no_public_identity_match",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
-      "prior_authenticated_human_review": false,
-      "metadata_missing": [],
-      "metadata_recovery_state": "not_needed",
-      "metadata_recovery_checks": 0,
-      "exceptions": [
-        "Existing or explicit DOI version relationship requires reconciliation before staging"
-      ],
-      "source_batch_id": "2026-11-01-monthly-api-2026-10-primary-only-part001",
-      "review_feed_status": "NOT_STAGED",
-      "private_hub_import": "NOT_VERIFIED",
-      "expansion_required_before_intake": false
-    },
     {
       "identity": "doi:10.1002/ecs2.70796",
       "cohort": "2026-11",
@@ -599,7 +45,7 @@
         "official_published_doi_leads": []
       },
       "shared_identity_route": "no_public_identity_match",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
+      "shared_identity_index_fingerprint": "70ea683f2f4f23a348d7acf959f56832e04be94d5aad2bc663e02ec62d7cd3e9",
       "prior_authenticated_human_review": false,
       "metadata_missing": [],
       "metadata_recovery_state": "not_needed",
@@ -663,7 +109,7 @@
         "official_published_doi_leads": []
       },
       "shared_identity_route": "no_public_identity_match",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
+      "shared_identity_index_fingerprint": "70ea683f2f4f23a348d7acf959f56832e04be94d5aad2bc663e02ec62d7cd3e9",
       "prior_authenticated_human_review": false,
       "metadata_missing": [],
       "metadata_recovery_state": "not_needed",
@@ -726,7 +172,7 @@
         "official_published_doi_leads": []
       },
       "shared_identity_route": "no_public_identity_match",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
+      "shared_identity_index_fingerprint": "70ea683f2f4f23a348d7acf959f56832e04be94d5aad2bc663e02ec62d7cd3e9",
       "prior_authenticated_human_review": false,
       "metadata_missing": [],
       "metadata_recovery_state": "not_needed",
@@ -761,7 +207,7 @@
         "official_published_doi_leads": []
       },
       "shared_identity_route": "already_in_scout_or_inbox",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
+      "shared_identity_index_fingerprint": "70ea683f2f4f23a348d7acf959f56832e04be94d5aad2bc663e02ec62d7cd3e9",
       "prior_authenticated_human_review": false,
       "metadata_missing": [],
       "metadata_recovery_state": "not_needed",
@@ -777,8 +223,8 @@
     {
       "identity": "doi:10.1175/waf-d-25-0129.1",
       "cohort": "2026-11",
-      "status": "fast_track",
-      "classification": "NEW CANDIDATE",
+      "status": "staged_in_scout_feed",
+      "classification": null,
       "api_funding_basis": "primary_award_matched",
       "verified_direct_wpo_awards": [
         "NA19OAR4590138"
@@ -788,24 +234,22 @@
       "attribution_research_seed": null,
       "funding_awards": "NA19OAR4590138",
       "reach_matches": [],
-      "shared_public_identity_result": "NO_PUBLIC_IDENTITY_MATCH",
-      "shared_public_disposition": "NO_PUBLIC_IDENTITY_MATCH",
+      "shared_public_identity_result": "IN_PUBLIC_SCOUT_QUEUE",
+      "shared_public_disposition": "EXISTING_PUBLIC_SCOUT_CANDIDATE",
       "shared_preprint_family": {
         "is_original_preprint": false,
         "preprint_dois": [],
         "official_published_doi_leads": []
       },
-      "shared_identity_route": "no_public_identity_match",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
+      "shared_identity_route": "already_in_scout_or_inbox",
+      "shared_identity_index_fingerprint": "70ea683f2f4f23a348d7acf959f56832e04be94d5aad2bc663e02ec62d7cd3e9",
       "prior_authenticated_human_review": false,
       "metadata_missing": [],
       "metadata_recovery_state": "not_needed",
       "metadata_recovery_checks": 0,
-      "exceptions": [
-        "PI attribution requires human verification; author names are not assumed to be PIs"
-      ],
+      "exceptions": [],
       "source_batch_id": "2026-12-01-monthly-api-2026-11-part001",
-      "review_feed_status": "INBOX_DRAFT_PREVALIDATED",
+      "review_feed_status": "MANIFEST_PUBLISHED",
       "private_hub_import": "NOT_VERIFIED",
       "expansion_required_before_intake": false
     },
@@ -860,7 +304,7 @@
         "official_published_doi_leads": []
       },
       "shared_identity_route": "no_public_identity_match",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
+      "shared_identity_index_fingerprint": "70ea683f2f4f23a348d7acf959f56832e04be94d5aad2bc663e02ec62d7cd3e9",
       "prior_authenticated_human_review": false,
       "metadata_missing": [],
       "metadata_recovery_state": "not_needed",
@@ -924,7 +368,7 @@
         "official_published_doi_leads": []
       },
       "shared_identity_route": "no_public_identity_match",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
+      "shared_identity_index_fingerprint": "70ea683f2f4f23a348d7acf959f56832e04be94d5aad2bc663e02ec62d7cd3e9",
       "prior_authenticated_human_review": false,
       "metadata_missing": [],
       "metadata_recovery_state": "not_needed",
@@ -959,7 +403,7 @@
         "official_published_doi_leads": []
       },
       "shared_identity_route": "no_public_identity_match",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
+      "shared_identity_index_fingerprint": "70ea683f2f4f23a348d7acf959f56832e04be94d5aad2bc663e02ec62d7cd3e9",
       "prior_authenticated_human_review": false,
       "metadata_missing": [],
       "metadata_recovery_state": "not_needed",
@@ -994,7 +438,7 @@
         "official_published_doi_leads": []
       },
       "shared_identity_route": "no_public_identity_match",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
+      "shared_identity_index_fingerprint": "70ea683f2f4f23a348d7acf959f56832e04be94d5aad2bc663e02ec62d7cd3e9",
       "prior_authenticated_human_review": false,
       "metadata_missing": [],
       "metadata_recovery_state": "not_needed",
@@ -1029,7 +473,7 @@
         "official_published_doi_leads": []
       },
       "shared_identity_route": "no_public_identity_match",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
+      "shared_identity_index_fingerprint": "70ea683f2f4f23a348d7acf959f56832e04be94d5aad2bc663e02ec62d7cd3e9",
       "prior_authenticated_human_review": false,
       "metadata_missing": [],
       "metadata_recovery_state": "not_needed",
@@ -1064,7 +508,7 @@
         "official_published_doi_leads": []
       },
       "shared_identity_route": "no_public_identity_match",
-      "shared_identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
+      "shared_identity_index_fingerprint": "70ea683f2f4f23a348d7acf959f56832e04be94d5aad2bc663e02ec62d7cd3e9",
       "prior_authenticated_human_review": false,
       "metadata_missing": [],
       "metadata_recovery_state": "not_needed",
@@ -1079,14 +523,12 @@
     }
   ],
   "new_proposals_eligible_before_promotion": {
-    "NEW CANDIDATE": 1,
+    "NEW CANDIDATE": 0,
     "NEEDS INVESTIGATION": 0
   },
-  "existing_monthly_originals_manifest_published": 8,
+  "existing_monthly_originals_manifest_published": 1,
   "new_private_hub_imports_confirmed": 0,
-  "draft_paths_created": [
-    "scout-discoveries/inbox/2026-12-01-monthly-fast-4805e91920eadc.csv"
-  ],
+  "draft_paths_created": [],
   "published_scout_feed_unverified_for_new_drafts": true,
   "private_hub_import": "NOT_VERIFIED",
   "reviewer_approval": "NOT_VERIFIED",
