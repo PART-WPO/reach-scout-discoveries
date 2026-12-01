@@ -68,9 +68,9 @@
   "human_hub_import_status": "NOT_VERIFIED",
   "original_case_count": 24,
   "original_track_counts": {
-    "original_first_pass_or_funding_check": 11,
+    "original_first_pass_or_funding_check": 10,
     "preprint_watchlist_hold": 2,
-    "research_terminal": 11
+    "research_terminal": 12
   },
   "originals": [
     {
@@ -124,21 +124,6 @@
       "decision_track": "original_first_pass_or_funding_check",
       "explicit_draft_gate_passed": false,
       "identity": "doi:10.1175/mwr-d-26-0134.1",
-      "ledger_status": "awaiting_research",
-      "next_action": "Complete only the named blocker(s), then create evidence-backed candidate / no-action / human referral; do not repeat general discovery scans.",
-      "original_review_independent_of_expansion": true,
-      "source_batch_id": "2026-12-01-monthly-api-2026-11-part001",
-      "source_evidence_count": 0,
-      "unresolved_checks": [
-        "Resolve specific original-output same-project WPO funding with public source evidence, or record a defensible no-action / human-investigation disposition."
-      ]
-    },
-    {
-      "cohort": "2026-11",
-      "decision_review_due": false,
-      "decision_track": "original_first_pass_or_funding_check",
-      "explicit_draft_gate_passed": false,
-      "identity": "doi:10.1175/waf-d-25-0129.1",
       "ledger_status": "awaiting_research",
       "next_action": "Complete only the named blocker(s), then create evidence-backed candidate / no-action / human referral; do not repeat general discovery scans.",
       "original_review_independent_of_expansion": true,
@@ -314,6 +299,19 @@
       "original_review_independent_of_expansion": true,
       "source_batch_id": "2026-11-01-monthly-api-2026-10-primary-only-part001",
       "source_evidence_count": 11,
+      "unresolved_checks": []
+    },
+    {
+      "cohort": "2026-11",
+      "decision_review_due": false,
+      "decision_track": "research_terminal",
+      "explicit_draft_gate_passed": false,
+      "identity": "doi:10.1175/waf-d-25-0129.1",
+      "ledger_status": "staged_for_hub_import",
+      "next_action": "Original screening is closed; preserve independent related-output research.",
+      "original_review_independent_of_expansion": true,
+      "source_batch_id": "2026-12-01-monthly-api-2026-11-part001",
+      "source_evidence_count": 0,
       "unresolved_checks": []
     },
     {
