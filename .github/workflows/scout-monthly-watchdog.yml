@@ -1,0 +1,43 @@
+name: Scout monthly intake watchdog
+on:
+  schedule:
+    - cron: '30 7 1,2 * *'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      month:
+        description: Optional completed harvest cohort (YYYY-MM)
+        type: string
+        required: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check receipt and downstream report
+        env:
+          MONTH: ${{ inputs.month }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "$MONTH" ]; then args=(--month "$MONTH"); fi
+          python3 scout-operations/tools/monthly_watchdog.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Show recent production workflow runs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          for workflow in reach-api-harvest.yml build-monthly-coverage.yml build-scout-discovery-manifest.yml; do
+            {
+              printf '\n### %s\n' "$workflow"
+              gh run list --repo "$GITHUB_REPOSITORY" --branch main --workflow "$workflow" --limit 5
+            } >> "$GITHUB_STEP_SUMMARY"
+          done
