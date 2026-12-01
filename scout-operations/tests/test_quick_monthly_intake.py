@@ -124,6 +124,7 @@ class MonthlyRoutingIntegrationTests(unittest.TestCase):
         variants = [
             ("full", {}, {}, "NEW CANDIDATE"),
             ("oarx", {}, {}, "NEW CANDIDATE"),
+            ("direct-project-hold", {}, {}, None),
             ("mixed", {"Suggested Parent Project": "Do not preselect", "Proposed Project Title": "Do not preselect"}, {}, "NEEDS INVESTIGATION"),
             ("mixed-unmatched", {}, {}, "NEEDS INVESTIGATION"),
             ("mixed-unproven", {}, {}, None),
@@ -176,6 +177,10 @@ class MonthlyRoutingIntegrationTests(unittest.TestCase):
             entries.append({"source_batch_id": "2026-12-01-monthly-api-2026-11-part001",
                             "identity": "doi:" + doi, "cohort": "2026-11",
                             "status": "awaiting_research", "substantive_research": research})
+
+        entry = next(entry for entry in entries if entry["identity"].endswith("/direct-project-hold"))
+        entry["funding_attribution_hold"] = {"status": "pending_independent_project_evidence",
+                                              "reason": "Conflicting project objectives"}
 
         project_root = Path(__file__).resolve().parents[2]
         with tempfile.TemporaryDirectory() as folder:
@@ -241,6 +246,7 @@ class MonthlyRoutingIntegrationTests(unittest.TestCase):
                 self.assertEqual(by_name["reviewed"]["status"], "prior_human_review_requires_reconciliation")
                 self.assertEqual(by_name["alias"]["status"], "alternate_identity_review")
                 self.assertEqual(by_name["registry-only"]["status"], "unverified_publication")
+                self.assertEqual(by_name["direct-project-hold"]["status"], "wpo_project_attribution_pending")
                 self.assertEqual(by_name["no-proof"]["status"], "direct_wpo_funding_unverified")
                 self.assertEqual(by_name["ci-plausible"]["status"], "non459_attribution_research")
                 self.assertEqual(by_name["ci-plausible"]["attribution_research_seed"]["identity"],

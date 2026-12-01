@@ -533,6 +533,9 @@ def build(root, reach_root, spark_root, write_drafts=False, cohort=None):
                 issues.append("Existing or explicit DOI version relationship requires reconciliation before staging")
             elif alias_overlap or norm_url(raw.get("Output URL", "")) in existing_urls:
                 status = "alternate_identity_review"
+            elif (entry.get("funding_attribution_hold") or {}).get("status") == "pending_independent_project_evidence":
+                status = "wpo_project_attribution_pending"
+                issues.append(entry["funding_attribution_hold"]["reason"])
             elif funding_status in {"funding_anomaly", "unmatched_primary_award"}:
                 status = "funding_exception"
             elif key[1] in terminal_identities:
@@ -582,6 +585,7 @@ def build(root, reach_root, spark_root, write_drafts=False, cohort=None):
                       "status": status, "classification": classification, "api_funding_basis": funding_status,
                       "verified_direct_wpo_awards": sorted(direct_awards),
                       "non459_project_screen": ci_screen,
+                      "funding_attribution_hold": entry.get("funding_attribution_hold"),
                       "attribution_research_seed": ({
                           "identity": key[1],
                           "method": "original_project_attribution",
