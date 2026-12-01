@@ -1,6 +1,6 @@
 {
   "schema": "reach-scout-unified-source-preflight-v1",
-  "identity_index_fingerprint": "c55b0701c2b679e03dfd5a4042583bfed370b0e5746128bc6fba5ac38fa4dd62",
+  "identity_index_fingerprint": "55fca6d02de6d2b245188fdab1c39b1a545a37f0653f5c1887b02a867c610cb3",
   "identity_index_source_sha256": {
     "reach_cache_sha256": "5f5d00d9abe4cfbed55ccfadc5a1e84eee543ef9187818724298a4b7d6bc539a",
     "reach_manifest_sha256": "8ad9e8e20cfc3953487463d4d3bb98eb2e64da2531877274a3e79d559df32f61",
@@ -211,18 +211,23 @@
         "path": "scout-discoveries/inbox/2026-11-11-human-project-febf4de412715b8e8b.csv",
         "sha256": "59da14230808e882f42865ab76649af9082b341811bb0aad982da697de9c4309",
         "rows": 1
+      },
+      {
+        "path": "scout-discoveries/inbox/2026-12-01-monthly-fast-4805e91920eadc.csv",
+        "sha256": "a2d489fa4bbe8f9bd664e3cb117e29e059ad9906478c4755a05495abb7246e83",
+        "rows": 1
       }
     ]
   },
   "source_manifest_sha256": {
-    "preprint_watchlist": "1f0004aeac5f9d7613adcef010ad20eba7f157ff841227353181aaa0cd4d0aae",
-    "reviewer_feedback": "3787677e847b7e6cdd06dac482567071f863b2957d2d2f2b3b75f828135a063e",
+    "preprint_watchlist": "22818be7f951148a9b7e44e16e912a3632b2e72c17691104a7294a78407f404a",
+    "reviewer_feedback": "814cef751054a93c3b2412c69ef95b5fbfccaa84108e475a3c36b6090b64c9f4",
     "monthly_triage": "3b1d300d9ec22e247b4bad8ce4d0a37c0e89e3f872883236e5053819c2c73db4",
     "historical_datacite_triage": "2687b6eff7e46530b96ae4cbbcbabcd25384720c63c38d51af0f2f3c8d51e852",
     "crossref_research_cases": "a11dacb756496a401b6ba1a8e181fb83bc3d5a3386ce790558b5bd34f1c5de21",
     "monthly_related_leads": "d4deec7a5df5191b77cf4002573bd766f6bdff0b85880b7175249f38d2ba55a4",
     "independent_leads": "62243d1c3228561ed15786b7030ce02689f6d4a26247387e361fa2c84f5e7fa2",
-    "crossref_routing": "857736cef25b07a60734f2bab0113c5a2c6594e3de05244a02ff1166f554c7a7",
+    "crossref_routing": "c04b2666fb3ff1449e424336cfbb99b3d55bdf56babd9f9214cc8b37de2b20c4",
     "historical_crossref_manifest": "799744c7e83f218d22cc19afacb7cfcf2762feb490659efde9f58bf19473b1fa",
     "monthly_api_manifest": "df6c3b798d1b4d652e05e78af43fd1d291e65ac7d58cd7eb470c78cfefa81038",
     "historical_datacite_manifest": "b21e3b81cf47c3187eb851d1d2b5ec0200d8ed54970c01f871bbd8b96475921e"
@@ -248,9 +253,9 @@
     },
     "monthly_api": {
       "EXISTING_IN_REACH": 7,
-      "EXISTING_SCOUT_CANDIDATE": 3,
+      "EXISTING_SCOUT_CANDIDATE": 4,
       "PREPRINT_HOLD": 1,
-      "PUBLICATION_STATUS_UNVERIFIED": 13
+      "PUBLICATION_STATUS_UNVERIFIED": 12
     },
     "monthly_related_outputs": {
       "EXISTING_IN_REACH": 4,
@@ -754,19 +759,19 @@
       "source_batch": "2026-12-01-monthly-api-2026-11-part001",
       "raw_source_identity": "10.1175/waf-d-25-0129.1",
       "recorded_status_unchanged": "awaiting_research",
-      "shared_gate_decision": "PUBLICATION_STATUS_UNVERIFIED",
-      "public_identity_disposition": "NO_PUBLIC_IDENTITY_MATCH",
-      "public_identity_next_action": "PROCEED_TO_ELIGIBILITY_AND_FUNDING_RESEARCH",
+      "shared_gate_decision": "EXISTING_SCOUT_CANDIDATE",
+      "public_identity_disposition": "EXISTING_PUBLIC_SCOUT_CANDIDATE",
+      "public_identity_next_action": "DO_NOT_REPROPOSE",
       "explicit_preprint_family": {
         "is_original_preprint": false,
         "preprint_dois": [],
         "official_published_doi_leads": []
       },
-      "effective_identity_or_preflight": "PUBLICATION_STATUS_UNVERIFIED",
+      "effective_identity_or_preflight": "EXISTING_SCOUT_CANDIDATE",
       "trusted_bulk_public_reach_uid": null,
       "source_awards_are_unverified_hints": "NA19OAR4590138",
       "publication_status": "NOT_CHECKED",
-      "identity_match_status": "NO_PUBLIC_IDENTITY_MATCH",
+      "identity_match_status": "IN_PUBLIC_SCOUT_QUEUE",
       "private_review_status": "NOT_VERIFIED",
       "authenticated_prior_review_event_id": null,
       "authenticated_prior_review_code": null,
