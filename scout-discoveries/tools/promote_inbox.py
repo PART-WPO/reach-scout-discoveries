@@ -78,8 +78,8 @@ def is_preprint_gate_eligible(path):
     return matches[0]["verdict"] == "eligible"
 
 
-def promote(before=None, after=None, verified_referrals_only=False):
-    drafts = changed_inbox(before, after, verified_referrals_only)
+def promote(before=None, after=None, verified_referrals_only=False, paths=None):
+    drafts = changed_inbox(before, after, verified_referrals_only) if paths is None else paths
     # Validate all drafts before writing even one destination.
     prepared = []
     for source in drafts:

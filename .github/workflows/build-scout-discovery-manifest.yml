@@ -43,6 +43,11 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      month:
+        description: Publish only fast-intake drafts for this completed monthly cohort (YYYY-MM)
+        type: string
+        required: false
 
 permissions:
   contents: write
@@ -64,7 +69,7 @@ jobs:
           python3 -m unittest discover -s scout-discoveries/tools/tests -v
 
   validate-and-refresh-manifest:
-    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - name: Check out Scout staging repository
@@ -72,16 +77,43 @@ jobs:
         with:
           persist-credentials: true
           fetch-depth: 0
+          ref: ${{ inputs.month != '' && 'main' || github.sha }}
 
       - name: Test fixed-schema candidate generator and provenance safeguards
         run: python -m unittest discover -s scout-discoveries/tools/tests -v
 
+      - name: Check out public REACH for monthly revalidation
+        if: inputs.month != ''
+        uses: actions/checkout@v4
+        with:
+          repository: PART-WPO/reach-dashboard
+          path: upstream/reach-dashboard
+          persist-credentials: false
+      - name: Check out public SPARK for monthly revalidation
+        if: inputs.month != ''
+        uses: actions/checkout@v4
+        with:
+          repository: PART-WPO/SPARK
+          path: upstream/SPARK
+          persist-credentials: false
+      - name: Revalidate and publish only the requested monthly cohort
+        if: inputs.month != ''
+        env:
+          MONTH: ${{ inputs.month }}
+          SCOUT_PREPRINT_GATE_REQUIRED: '1'
+        run: |
+          python3 api-discoveries/tools/monthly_ready.py --month "$MONTH"
+          python3 scout-operations/tools/monthly_handoff.py --month "$MONTH" \
+            --reach-root upstream/reach-dashboard --spark-root upstream/SPARK
+
       - name: Verify actual Crossref/DataCite publication status for every new batch
+        if: inputs.month == ''
         run: |
           python3 -m unittest discover -s scout-operations/tests -p test_universal_preprint_gate.py -v
           python3 -m unittest discover -s scout-operations/tests -p test_reach_version_identity.py -v
           python3 scout-operations/tools/verify_preprint_intake.py
       - name: Preflight and promote only validated new inbox drafts
+        if: inputs.month == ''
         env:
           PUSH_BEFORE: ${{ github.event.before }}
           PUSH_AFTER: ${{ github.sha }}
@@ -102,11 +134,13 @@ jobs:
       # be promoted merely to unblock the feed. Keep original metadata and
       # reviewer history untouched; fail closed until proper evidence exists.
       - name: Validate all published batch CSVs and generate authorized manifest
+        if: inputs.month == ''
         env:
           SCOUT_PREPRINT_GATE_REQUIRED: '1'
         run: python scout-discoveries/tools/build_manifest.py
 
       - name: Audit the complete active Scout feed for held preprint DOIs
+        if: inputs.month == ''
         run: python3 scout-operations/tools/verify_preprint_intake.py --audit-active
       - name: Reconcile attribution metrics from all exact SHA-verified CSV batches
         run: python scout-discoveries/tools/rebuild_discovery_rollup.py
@@ -119,9 +153,14 @@ jobs:
           python scout-operations/tools/select_workstream.py
 
       - name: Atomically commit promoted CSVs, manifest and reconciled origin metrics
+        env:
+          MONTH: ${{ inputs.month }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ -n "$MONTH" ]; then
+            git add -- 'scout-operations/monthly-handoff-*.json'
+          fi
           git add -- scout-operations/preprint-intake-gate.json scout-operations/preprint-watchlist.json scout-discoveries/batches/ scout-discoveries/manifest.json scout-operations/discovery-origin-rollup.json scout-operations/monthly-triage.json scout-operations/coverage.json scout-operations/monthly-decision-queue.json scout-operations/active-workstream.json
           if git diff --cached --quiet; then
             echo 'Validated Scout feed and attribution metrics are up to date.'
@@ -129,6 +168,7 @@ jobs:
             git commit -m 'Publish validated Scout discovery feed and reconciled attribution metrics'
             for attempt in 1 2 3 4 5; do
               if git push origin HEAD:main; then exit 0; fi
+              if [ -n "$MONTH" ]; then exit 1; fi
               git fetch origin main
               git rebase origin/main
               sleep "$((attempt * 2))"

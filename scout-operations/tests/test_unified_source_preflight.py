@@ -15,7 +15,9 @@ class UnifiedPreflightTests(unittest.TestCase):
         self.assertEqual(report["original_and_related_cases_preflighted"],len(cases))
         self.assertEqual(len([x for x in cases if x["discovery_lane"]=="historical_crossref"]),614)
         self.assertEqual(len([x for x in cases if x["discovery_lane"]=="historical_datacite"]),188)
-        self.assertEqual(len([x for x in cases if x["discovery_lane"]=="monthly_api"]),13)
+        monthly_manifest, _ = load(ROOT, "api-discoveries/manifest.json")
+        self.assertEqual(sum(x["discovery_lane"] == "monthly_api" for x in cases),
+                         monthly_manifest["candidate_rows"])
         self.assertEqual(len([x for x in cases if x["discovery_lane"]=="monthly_related_outputs"]),6)
         self.assertEqual(len([x for x in cases if x["discovery_lane"]=="independent"]),6)
         self.assertTrue(all(not x["automatically_staged"] and not x["review_state_modified"]

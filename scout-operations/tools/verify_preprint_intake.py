@@ -97,7 +97,7 @@ def read_batches(root=ROOT):
     return paths
 
 def verify(root=ROOT, fetch_crossref=crossref, fetch_datacite=datacite,
-           now=None, fetch_reach=fetch_reach_index):
+           now=None, fetch_reach=fetch_reach_index, paths=None):
     now = now or dt.datetime.now(dt.timezone.utc).isoformat()
     watch = watchlist(root)
     known = {norm_doi(x["preprint_doi"]) for x in watch["entries"]}
@@ -110,7 +110,7 @@ def verify(root=ROOT, fetch_crossref=crossref, fetch_datacite=datacite,
     reach_index_checked = False
     checks = []
     cache = {}
-    for path in read_batches(root):
+    for path in read_batches(root) if paths is None else paths:
         raw = path.read_bytes()
         rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline="")))
         if not rows:

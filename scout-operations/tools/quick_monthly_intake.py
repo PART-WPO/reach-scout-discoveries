@@ -408,7 +408,7 @@ def monthly_review_guidance(entry, row, status, funding_status, missing, recover
             question]
 
 
-def build(root, reach_root, spark_root, write_drafts=False):
+def build(root, reach_root, spark_root, write_drafts=False, cohort=None):
     sys.path.insert(0, str(root / "scout-discoveries/tools"))
     from prepare_batch import prepare
     source = read_json(root / "api-discoveries/manifest.json")
@@ -468,6 +468,8 @@ def build(root, reach_root, spark_root, write_drafts=False):
             if key not in ledgers:
                 raise ValueError("Missing ledger identity: " + doi)
             entry = ledgers[key]
+            if cohort and entry["cohort"] != cohort:
+                continue
             raw, missing_after_recovery, recovery_gate, recovery_checks = pre_stage_metadata_recovery(entry, raw)
             title = clean(raw.get("Title", ""))
             rationale = raw.get("Scout Discovery Rationale", "")
@@ -729,9 +731,10 @@ def main():
     parser.add_argument("--reach-root", type=Path, required=True)
     parser.add_argument("--spark-root", type=Path, required=True)
     parser.add_argument("--write-drafts", action="store_true")
+    parser.add_argument("--month")
     args = parser.parse_args()
     sys.path.insert(0, str(ROOT / "scout-discoveries/tools"))
-    build(ROOT, args.reach_root, args.spark_root, args.write_drafts)
+    build(ROOT, args.reach_root, args.spark_root, args.write_drafts, cohort=args.month)
 
 
 if __name__ == "__main__":

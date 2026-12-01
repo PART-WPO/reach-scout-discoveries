@@ -17,6 +17,11 @@ on:
       - 'scout-operations/monthly-fast-intake.json'
       - '.github/workflows/build-monthly-coverage.yml'
   workflow_dispatch:
+    inputs:
+      month:
+        description: Completed monthly cohort (YYYY-MM)
+        type: string
+        required: false
   schedule:
     # First-of-month catch-up after the overnight API harvest, even on weekends.
     # Bot-authored harvest commits do not emit downstream push workflow events.
@@ -30,21 +35,31 @@ concurrency:
   cancel-in-progress: false
 jobs:
   coverage:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check for the completed scheduled monthly harvest
+        with:
+          ref: main
+      - name: Check for the completed monthly harvest
         id: intake
         shell: bash
+        env:
+          REQUESTED_MONTH: ${{ inputs.month }}
         run: |
           set -euo pipefail
-          if [ "${{ github.event_name }}" != schedule ]; then
+          month="$REQUESTED_MONTH"
+          if [ "${{ github.event_name }}" = schedule ]; then
+            month="$(date -u -d "$(date -u +%Y-%m-01) - 1 day" +%Y-%m)"
+          fi
+          echo "month=$month" >> "$GITHUB_OUTPUT"
+          if [ -z "$month" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
-          elif python3 api-discoveries/tools/monthly_ready.py; then
+          elif python3 api-discoveries/tools/monthly_ready.py --month "$month"; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             status=$?
-            if [ "$status" -ne 1 ]; then exit "$status"; fi
+            if [ "$status" -ne 1 ] || [ "${{ github.event_name }}" != schedule ]; then exit "$status"; fi
             echo "ready=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Check out public REACH duplicate-check snapshot
@@ -75,10 +90,14 @@ jobs:
         run: python3 scout-operations/tools/build_coverage.py
       - name: Quick monthly DOI review intake and validated draft preparation
         if: steps.intake.outputs.ready == 'true'
+        env:
+          MONTH: ${{ steps.intake.outputs.month }}
         run: |
+          args=()
+          if [ -n "$MONTH" ]; then args=(--month "$MONTH"); fi
           python3 scout-operations/tools/quick_monthly_intake.py \
             --reach-root upstream/reach-dashboard --spark-root upstream/SPARK \
-            --write-drafts
+            --write-drafts "${args[@]}"
       - name: Build independent original/expansion decision queue
         if: steps.intake.outputs.ready == 'true'
         run: python3 scout-operations/tools/build_monthly_decision_queue.py
@@ -87,6 +106,8 @@ jobs:
         run: python3 scout-operations/tools/select_workstream.py
       - name: Commit changed operational coverage only
         if: steps.intake.outputs.ready == 'true'
+        env:
+          MONTH: ${{ steps.intake.outputs.month }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -95,6 +116,7 @@ jobs:
             git commit -m 'Refresh monthly Scout research coverage'
             for attempt in 1 2 3 4 5; do
               if git push origin HEAD:main; then exit 0; fi
+              if [ -n "$MONTH" ]; then exit 1; fi
               git fetch origin main
               git rebase origin/main
               sleep "$((attempt * 2))"
@@ -105,4 +127,5 @@ jobs:
         if: steps.intake.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run build-scout-discovery-manifest.yml --ref main
+          MONTH: ${{ steps.intake.outputs.month }}
+        run: gh workflow run build-scout-discovery-manifest.yml --ref main -f month="$MONTH"
