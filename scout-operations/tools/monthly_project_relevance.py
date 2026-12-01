@@ -95,3 +95,13 @@ def corroborated_project(doi, assessment, matches, refs, relevance):
                 and relevance.projects[project_id].get("Managing WPO Program", "").strip()):
             return finding
     return None
+
+
+def pending_project_attribution(ledger):
+    """Preserve explicit DOI-specific research holds across monthly batches."""
+    holds = {}
+    for row in ledger.get("entries", []) + ledger.get("archived_entries", []):
+        hold = row.get("funding_attribution_hold") or {}
+        if hold.get("status") == "pending_independent_project_evidence":
+            holds[row["identity"].lower().removeprefix("doi:")] = hold
+    return holds

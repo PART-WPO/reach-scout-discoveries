@@ -22,7 +22,8 @@ from decision_pipeline import build_index as shared_build_index, lookup as share
 from identity_disposition import decide as shared_disposition
 from reach_version_identity import version_links
 from wpo_awards import is_wpo_459
-from monthly_project_relevance import ProjectRelevance, corroborated_project, funding_references
+from monthly_project_relevance import (ProjectRelevance, corroborated_project, funding_references,
+                                       pending_project_attribution)
 from reviewer_feedback_guard import known_feedback_by_doi, reviewer_hold_for_proposal
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -408,11 +409,12 @@ def monthly_review_guidance(entry, row, status, funding_status, missing, recover
             question]
 
 
-def build(root, reach_root, spark_root, write_drafts=False):
+def build(root, reach_root, spark_root, write_drafts=False, cohort=None):
     sys.path.insert(0, str(root / "scout-discoveries/tools"))
     from prepare_batch import prepare
     source = read_json(root / "api-discoveries/manifest.json")
     ledger = read_json(root / "scout-operations/monthly-triage.json")
+    attribution_holds = pending_project_attribution(ledger)
     reach_index, reach_details, spark, reach_hash, spark_hash = load_external(reach_root, spark_root)
     # Read-only shared DOI/URL/title index for all five discovery lanes.
     # A stale REACH source must not certify a newly screened candidate.
@@ -468,6 +470,8 @@ def build(root, reach_root, spark_root, write_drafts=False):
             if key not in ledgers:
                 raise ValueError("Missing ledger identity: " + doi)
             entry = ledgers[key]
+            if cohort and entry["cohort"] != cohort:
+                continue
             raw, missing_after_recovery, recovery_gate, recovery_checks = pre_stage_metadata_recovery(entry, raw)
             title = clean(raw.get("Title", ""))
             rationale = raw.get("Scout Discovery Rationale", "")
@@ -531,6 +535,9 @@ def build(root, reach_root, spark_root, write_drafts=False):
                 issues.append("Existing or explicit DOI version relationship requires reconciliation before staging")
             elif alias_overlap or norm_url(raw.get("Output URL", "")) in existing_urls:
                 status = "alternate_identity_review"
+            elif doi in attribution_holds:
+                status = "wpo_project_attribution_pending"
+                issues.append(attribution_holds[doi]["reason"])
             elif funding_status in {"funding_anomaly", "unmatched_primary_award"}:
                 status = "funding_exception"
             elif key[1] in terminal_identities:
@@ -580,6 +587,7 @@ def build(root, reach_root, spark_root, write_drafts=False):
                       "status": status, "classification": classification, "api_funding_basis": funding_status,
                       "verified_direct_wpo_awards": sorted(direct_awards),
                       "non459_project_screen": ci_screen,
+                      "funding_attribution_hold": attribution_holds.get(doi),
                       "attribution_research_seed": ({
                           "identity": key[1],
                           "method": "original_project_attribution",
@@ -729,9 +737,10 @@ def main():
     parser.add_argument("--reach-root", type=Path, required=True)
     parser.add_argument("--spark-root", type=Path, required=True)
     parser.add_argument("--write-drafts", action="store_true")
+    parser.add_argument("--month")
     args = parser.parse_args()
     sys.path.insert(0, str(ROOT / "scout-discoveries/tools"))
-    build(ROOT, args.reach_root, args.spark_root, args.write_drafts)
+    build(ROOT, args.reach_root, args.spark_root, args.write_drafts, cohort=args.month)
 
 
 if __name__ == "__main__":
