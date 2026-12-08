@@ -68,6 +68,16 @@ class FallbackTests(unittest.TestCase):
             "source_fingerprint":self.graph["source_fingerprint"],
             "builder_policy_sha256":self.graph["builder_policy_sha256"]}))
 
+    def test_ph4_02_family_exclusion_filters_both_dispatch_routes(self):
+        canonical = "10.1016/j.jag.2024.103662"
+        self.graph["nodes"].append(self.node(canonical, "9"*64, [D1, D2]))
+        for spelling in (canonical, "https://doi.org/" + canonical.upper(), "doi:" + canonical):
+            self.graph["work_items"].append({"doi":spelling,"track":"EXPANSION",
+                "next_action":"EXPAND_VERIFIED_WPO_REACH_SEED"})
+            with self.assertRaisesRegex(ValueError, "not eligible"):
+                m.pick_seed(self.graph, {"cases":{}}, NOW, preferred=spelling)
+        self.assertEqual(m.pick_seed(self.graph, {"cases":{}}, NOW)[0], D1)
+
     def test_select_and_research_linked_seed_then_rotate(self):
         first=m.run(self.root,NOW,"1212",self.metadata)
         self.assertEqual(first["seed"],D1)

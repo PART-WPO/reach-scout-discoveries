@@ -91,6 +91,11 @@ def read_ledger(root):
     return data
 
 
+# PH4-02 canonical family and verified aliases at the preflight revision.
+# Remove only after verified retirement and research-history reconciliation.
+PH4_02_FALLBACK_EXCLUSION = frozenset({"10.1016/j.jag.2024.103662"})
+
+
 def pick_seed(graph, ledger, now, preferred=None):
     nodes = {n["doi"]: n for n in graph.get("nodes", [])}
     candidates = []
@@ -98,6 +103,8 @@ def pick_seed(graph, ledger, now, preferred=None):
         if task.get("track") != "EXPANSION" or task.get("next_action") != "EXPAND_VERIFIED_WPO_REACH_SEED":
             continue
         doi = norm(task.get("doi"))
+        if doi in PH4_02_FALLBACK_EXCLUSION:
+            continue
         node = nodes.get(doi) or {}
         if not node.get("public_reach_verified_existing") or node.get("preprint_or_version_hold"):
             continue
