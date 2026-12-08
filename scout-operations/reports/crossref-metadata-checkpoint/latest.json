@@ -2,27 +2,118 @@
   "counts": {
     "abstract_missing_in_scout_and_crossref": 7,
     "abstract_missing_in_scout_recoverable": 0,
-    "api_full_pub_date": 38,
-    "crossref_has_abstract": 60,
-    "crossref_has_funder_awards": 58,
-    "crossref_publications": 77,
-    "crossref_vs_scout_date_differs": 17,
-    "first_of_month_defaults": 38,
+    "api_full_pub_date": 39,
+    "crossref_has_abstract": 64,
+    "crossref_has_funder_awards": 62,
+    "crossref_publications": 81,
+    "crossref_vs_scout_date_differs": 18,
+    "first_of_month_defaults": 41,
     "no_publication_date": 1,
-    "partial_only_pub_date": 38,
-    "preferred_date_differs_from_existing_scout": 17,
-    "preferred_date_matches_existing_scout": 52,
-    "reach_pub_date_satisfied": 76,
+    "partial_only_pub_date": 41,
+    "preferred_date_differs_from_existing_scout": 18,
+    "preferred_date_matches_existing_scout": 55,
+    "reach_pub_date_satisfied": 80,
     "scout_missing_date": 7,
     "scout_missing_date_recoverable": 7,
     "scout_missing_date_resolved_by_exact_pub": 1,
     "scout_missing_date_resolved_by_month_first": 6,
     "scout_missing_date_still_unresolved": 0,
     "source_field_online": 14,
-    "source_field_print": 60
+    "source_field_print": 64
   },
   "policy": "WPO uses Crossref published-print first, else published-online (posted for preprints), else published/issued. If YYYY-MM only, use YYYY-MM-01 with a flag. Crossref created is DOI registration and not Pub Date. Preserve existing human reviews.",
   "records": [
+    {
+      "abstract_already_in_scout": true,
+      "abstract_available_from_crossref": true,
+      "accepted_date_precision": "month",
+      "accepted_reach_pub_date": "2026-11-01",
+      "accepted_reach_pub_date_source": "Crossref published-print (month -> day 01)",
+      "authors": [
+        "B. Page",
+        "B. Chen‐Charpentier",
+        "F. B. Agusto",
+        "M. C. A. Leite"
+      ],
+      "awards_in_abstract": [],
+      "awards_in_crossref_funder": [
+        "NA23OAR4590346"
+      ],
+      "best_partial_basis": "published-print",
+      "best_partial_date": "2026-11",
+      "crossref_publication_date": "",
+      "crossref_publication_date_basis": "published-print",
+      "date_comparison": "matched",
+      "doi": "10.1002/ecs2.70796",
+      "doi_registered_date": {
+        "full_date": "2026-11-11",
+        "precision": "day",
+        "value": "2026-11-11"
+      },
+      "evidence": "https://api.crossref.org/works/10.1002/ecs2.70796",
+      "first_of_month_default": true,
+      "funder_names": [
+        "National Oceanic and Atmospheric Administration"
+      ],
+      "issue": "11",
+      "journal": "Ecosphere",
+      "license_urls": [
+        "http://creativecommons.org/licenses/by/4.0/",
+        "http://doi.wiley.com/10.1002/tdm_license_1.1"
+      ],
+      "metadata_deposited_date": {
+        "full_date": "2026-11-25",
+        "precision": "day",
+        "value": "2026-11-25"
+      },
+      "pages": "e70796",
+      "preferred_date_differs_from_existing_scout": false,
+      "preferred_date_matches_existing_scout": true,
+      "pub_date_satisfied": true,
+      "publication_dates": {
+        "issued": {
+          "full_date": "",
+          "precision": "month",
+          "value": "2026-11"
+        },
+        "posted": {
+          "full_date": "",
+          "precision": "missing",
+          "value": ""
+        },
+        "published": {
+          "full_date": "",
+          "precision": "month",
+          "value": "2026-11"
+        },
+        "published-online": {
+          "full_date": "2026-11-11",
+          "precision": "day",
+          "value": "2026-11-11"
+        },
+        "published-print": {
+          "full_date": "",
+          "precision": "month",
+          "value": "2026-11"
+        }
+      },
+      "publisher": "Wiley",
+      "reach_output_type": "1",
+      "related_record_evidence": {},
+      "review_keys": [],
+      "reviewable_recovered_fields": [],
+      "scout_origins": [
+        "monthly"
+      ],
+      "scout_publication_dates": [
+        "2026-11-01"
+      ],
+      "scout_source_rows": 1,
+      "source": "crossref",
+      "title": "Impact of harvesting and climate variability on the survivability of tree populations: A modeling approach",
+      "volume": "17",
+      "work_type": "journal-article"
+    },
     {
       "abstract_already_in_scout": true,
       "abstract_available_from_crossref": true,
@@ -2490,6 +2581,117 @@
       "abstract_already_in_scout": true,
       "abstract_available_from_crossref": true,
       "accepted_date_precision": "day",
+      "accepted_reach_pub_date": "2026-12-14",
+      "accepted_reach_pub_date_source": "Crossref published-print",
+      "authors": [
+        "Eric R Jensen",
+        "Alexander C Brooks",
+        "Christine M Albano",
+        "Kenneth C McGwire",
+        "Charles Morton",
+        "Saeed Arab",
+        "Christopher J Crawford",
+        "Justin L Huntington"
+      ],
+      "awards_in_abstract": [],
+      "awards_in_crossref_funder": [
+        "G22AC00584-00",
+        "L23AC00191-03",
+        "NA23OAR4690428",
+        "P24AC00649-02"
+      ],
+      "best_partial_basis": "published-print",
+      "best_partial_date": "2026-12-14",
+      "crossref_publication_date": "2026-12-14",
+      "crossref_publication_date_basis": "published-print",
+      "date_comparison": "different_date_review_option",
+      "doi": "10.1088/1748-9326/aec6b3",
+      "doi_registered_date": {
+        "full_date": "2026-11-25",
+        "precision": "day",
+        "value": "2026-11-25"
+      },
+      "evidence": "https://api.crossref.org/works/10.1088/1748-9326/aec6b3",
+      "first_of_month_default": false,
+      "funder_names": [
+        "U.S. Bureau of Land Management",
+        "National Oceanic and Atmospheric Administration",
+        "National Park Service",
+        "U.S. Geological Survey"
+      ],
+      "issue": "23",
+      "journal": "Environmental Research Letters",
+      "license_urls": [
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://iopscience.iop.org/info/page/text-and-data-mining",
+        "https://publishingsupport.iopscience.iop.org/questions/alternative-author-rights-policies/",
+        "https://publishingsupport.iopscience.iop.org/questions/alternative-author-rights-policies/"
+      ],
+      "metadata_deposited_date": {
+        "full_date": "2026-12-04",
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "pages": "234033",
+      "preferred_date_differs_from_existing_scout": true,
+      "preferred_date_matches_existing_scout": false,
+      "pub_date_satisfied": true,
+      "publication_dates": {
+        "issued": {
+          "full_date": "2026-12-04",
+          "precision": "day",
+          "value": "2026-12-04"
+        },
+        "posted": {
+          "full_date": "",
+          "precision": "missing",
+          "value": ""
+        },
+        "published": {
+          "full_date": "2026-12-04",
+          "precision": "day",
+          "value": "2026-12-04"
+        },
+        "published-online": {
+          "full_date": "2026-12-04",
+          "precision": "day",
+          "value": "2026-12-04"
+        },
+        "published-print": {
+          "full_date": "2026-12-14",
+          "precision": "day",
+          "value": "2026-12-14"
+        }
+      },
+      "publisher": "IOP Publishing",
+      "reach_output_type": "1",
+      "related_record_evidence": {
+        "has-part": [
+          {
+            "asserted-by": "subject",
+            "id": "https://doi.org/10.1088/1748-9326/aec6b3/data1",
+            "id-type": "doi"
+          }
+        ]
+      },
+      "review_keys": [],
+      "reviewable_recovered_fields": [],
+      "scout_origins": [
+        "monthly"
+      ],
+      "scout_publication_dates": [
+        "2026-11-25"
+      ],
+      "scout_source_rows": 1,
+      "source": "crossref",
+      "title": "Cross-sensor differences in Landsat Collection 2 spectral vegetation indices alter environmental inference",
+      "volume": "21",
+      "work_type": "journal-article"
+    },
+    {
+      "abstract_already_in_scout": true,
+      "abstract_available_from_crossref": true,
+      "accepted_date_precision": "day",
       "accepted_reach_pub_date": "2026-10-01",
       "accepted_reach_pub_date_source": "Crossref published-print",
       "authors": [
@@ -3450,9 +3652,9 @@
         "http://www.ametsoc.org/PUBSReuseLicenses"
       ],
       "metadata_deposited_date": {
-        "full_date": "2026-11-23",
+        "full_date": "2026-12-03",
         "precision": "day",
-        "value": "2026-11-23"
+        "value": "2026-12-03"
       },
       "pages": "",
       "preferred_date_differs_from_existing_scout": false,
@@ -4566,6 +4768,101 @@
       "abstract_already_in_scout": true,
       "abstract_available_from_crossref": true,
       "accepted_date_precision": "month",
+      "accepted_reach_pub_date": "2026-11-01",
+      "accepted_reach_pub_date_source": "Crossref published-print (month -> day 01)",
+      "authors": [
+        "Kerstin A. Bergentz",
+        "Luca R. Centurioni",
+        "Jennifer A. MacKinnon"
+      ],
+      "awards_in_abstract": [],
+      "awards_in_crossref_funder": [
+        "N00014-21-1-2739",
+        "N00014-21-1-2742",
+        "NA20OAR4320278"
+      ],
+      "best_partial_basis": "published-print",
+      "best_partial_date": "2026-11",
+      "crossref_publication_date": "",
+      "crossref_publication_date_basis": "published-print",
+      "date_comparison": "matched",
+      "doi": "10.1175/jpo-d-26-0035.1",
+      "doi_registered_date": {
+        "full_date": "2026-09-03",
+        "precision": "day",
+        "value": "2026-09-03"
+      },
+      "evidence": "https://api.crossref.org/works/10.1175/jpo-d-26-0035.1",
+      "first_of_month_default": true,
+      "funder_names": [
+        "NOAA Center for Earth System Sciences and Remote Sensing Technologies",
+        "Office of Naval Research",
+        "Office of Naval Research",
+        "Office of Naval Research",
+        "NOAA Center for Earth System Sciences and Remote Sensing Technologies"
+      ],
+      "issue": "11",
+      "journal": "Journal of Physical Oceanography",
+      "license_urls": [
+        "http://www.ametsoc.org/PUBSReuseLicenses"
+      ],
+      "metadata_deposited_date": {
+        "full_date": "2026-11-03",
+        "precision": "day",
+        "value": "2026-11-03"
+      },
+      "pages": "2601-2621",
+      "preferred_date_differs_from_existing_scout": false,
+      "preferred_date_matches_existing_scout": true,
+      "pub_date_satisfied": true,
+      "publication_dates": {
+        "issued": {
+          "full_date": "",
+          "precision": "month",
+          "value": "2026-11"
+        },
+        "posted": {
+          "full_date": "",
+          "precision": "missing",
+          "value": ""
+        },
+        "published": {
+          "full_date": "",
+          "precision": "month",
+          "value": "2026-11"
+        },
+        "published-online": {
+          "full_date": "",
+          "precision": "missing",
+          "value": ""
+        },
+        "published-print": {
+          "full_date": "",
+          "precision": "month",
+          "value": "2026-11"
+        }
+      },
+      "publisher": "American Meteorological Society",
+      "reach_output_type": "1",
+      "related_record_evidence": {},
+      "review_keys": [],
+      "reviewable_recovered_fields": [],
+      "scout_origins": [
+        "monthly"
+      ],
+      "scout_publication_dates": [
+        "2026-11-01"
+      ],
+      "scout_source_rows": 1,
+      "source": "crossref",
+      "title": "Fast Times at Lofoten High—Interactions between Near-Inertial Oscillations and a Strong Mesoscale Eddy",
+      "volume": "56",
+      "work_type": "journal-article"
+    },
+    {
+      "abstract_already_in_scout": true,
+      "abstract_available_from_crossref": true,
+      "accepted_date_precision": "month",
       "accepted_reach_pub_date": "2019-11-01",
       "accepted_reach_pub_date_source": "Crossref published-print (month -> day 01)",
       "authors": [
@@ -5185,12 +5482,13 @@
       "review_keys": [],
       "reviewable_recovered_fields": [],
       "scout_origins": [
+        "monthly",
         "staged"
       ],
       "scout_publication_dates": [
         "2026-11-01"
       ],
-      "scout_source_rows": 1,
+      "scout_source_rows": 2,
       "source": "crossref",
       "title": "Convection-Allowing Ensemble-Based Land–Atmosphere Coupled Background Error Covariance and Its Sampling Error: A Dryline Case Study",
       "volume": "154",
@@ -5849,6 +6147,97 @@
       "scout_source_rows": 2,
       "source": "crossref",
       "title": "A Blending Method for Multiscale Valid Time Shifting within an RRFS-like Ensemble-Based Data Assimilation System",
+      "volume": "41",
+      "work_type": "journal-article"
+    },
+    {
+      "abstract_already_in_scout": true,
+      "abstract_available_from_crossref": true,
+      "accepted_date_precision": "month",
+      "accepted_reach_pub_date": "2026-11-01",
+      "accepted_reach_pub_date_source": "Crossref published-print (month -> day 01)",
+      "authors": [
+        "Tsung-Han Li",
+        "Nicholas Gasperoni",
+        "Xuguang Wang",
+        "Yongming Wang"
+      ],
+      "awards_in_abstract": [],
+      "awards_in_crossref_funder": [
+        "NA19OAR4590138"
+      ],
+      "best_partial_basis": "published-print",
+      "best_partial_date": "2026-11",
+      "crossref_publication_date": "",
+      "crossref_publication_date_basis": "published-print",
+      "date_comparison": "matched",
+      "doi": "10.1175/waf-d-25-0129.1",
+      "doi_registered_date": {
+        "full_date": "2026-09-22",
+        "precision": "day",
+        "value": "2026-09-22"
+      },
+      "evidence": "https://api.crossref.org/works/10.1175/waf-d-25-0129.1",
+      "first_of_month_default": true,
+      "funder_names": [
+        "NOAA Research"
+      ],
+      "issue": "11",
+      "journal": "Weather and Forecasting",
+      "license_urls": [
+        "http://www.ametsoc.org/PUBSReuseLicenses"
+      ],
+      "metadata_deposited_date": {
+        "full_date": "2026-12-02",
+        "precision": "day",
+        "value": "2026-12-02"
+      },
+      "pages": "2317-2333",
+      "preferred_date_differs_from_existing_scout": false,
+      "preferred_date_matches_existing_scout": true,
+      "pub_date_satisfied": true,
+      "publication_dates": {
+        "issued": {
+          "full_date": "",
+          "precision": "month",
+          "value": "2026-11"
+        },
+        "posted": {
+          "full_date": "",
+          "precision": "missing",
+          "value": ""
+        },
+        "published": {
+          "full_date": "",
+          "precision": "month",
+          "value": "2026-11"
+        },
+        "published-online": {
+          "full_date": "",
+          "precision": "missing",
+          "value": ""
+        },
+        "published-print": {
+          "full_date": "",
+          "precision": "month",
+          "value": "2026-11"
+        }
+      },
+      "publisher": "American Meteorological Society",
+      "reach_output_type": "1",
+      "related_record_evidence": {},
+      "review_keys": [],
+      "reviewable_recovered_fields": [],
+      "scout_origins": [
+        "monthly",
+        "staged"
+      ],
+      "scout_publication_dates": [
+        "2026-11-01"
+      ],
+      "scout_source_rows": 2,
+      "source": "crossref",
+      "title": "Impact of the Valid Time Shifting on Convective-Scale EnVar Analyses and Forecasts under Different Convective Forcing Regimes",
       "volume": "41",
       "work_type": "journal-article"
     },
@@ -7400,12 +7789,12 @@
       "units": 36
     },
     "monthly": {
-      "batches": 1,
-      "rows": 13
+      "batches": 2,
+      "rows": 24
     },
     "staged": {
-      "batches": 55,
-      "rows": 108
+      "batches": 56,
+      "rows": 109
     }
   }
 }

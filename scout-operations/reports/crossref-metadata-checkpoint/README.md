@@ -7,31 +7,32 @@ For Crossref works the office prefers published-print, falling back to published
 
 | Measure | Count |
 |---|---:|
-| Crossref publications | 77 |
-| Api full pub date | 38 |
-| Partial only pub date | 38 |
+| Crossref publications | 81 |
+| Api full pub date | 39 |
+| Partial only pub date | 41 |
 | No publication date | 1 |
 | Scout missing date | 7 |
 | Scout missing date recoverable | 7 |
-| Reach pub date satisfied | 76 |
+| Reach pub date satisfied | 80 |
 | Scout missing date resolved by month first | 6 |
 | Scout missing date resolved by exact pub | 1 |
-| Source field print | 60 |
+| Source field print | 64 |
 | Source field online | 14 |
-| Preferred date matches existing scout | 52 |
-| Preferred date differs from existing scout | 17 |
-| First of month defaults | 38 |
+| Preferred date matches existing scout | 55 |
+| Preferred date differs from existing scout | 18 |
+| First of month defaults | 41 |
 | Scout missing date still unresolved | 0 |
-| Crossref vs scout date differs | 17 |
+| Crossref vs scout date differs | 18 |
 | Abstract missing in scout recoverable | 0 |
 | Abstract missing in scout and crossref | 7 |
-| Crossref has funder awards | 58 |
-| Crossref has abstract | 60 |
+| Crossref has funder awards | 62 |
+| Crossref has abstract | 64 |
 
 ## Individual Crossref publications
 
 | DOI | Publication title | Scout Pub Date | Accepted REACH Pub Date | Crossref Published | Date comparison | Other recovered fields |
 |---|---|---|---|---|---|---|
+| 10.1002/ecs2.70796 | Impact of harvesting and climate variability on the survivability  | 2026-11-01 | 2026-11-01 | 2026-11 (published-print) | matched | — |
 | 10.1002/qj.70325 | The                     <scp>Mediterranean</scp>                   | 2026-10-12 | 2026-10-12 | 2026-10-12 (published-online) | matched | — |
 | 10.1007/s10596-024-10317-7 | Towards practical artificial intelligence in Earth sciences | 2024-12-01 | 2024-12-01 | 2024-12 (published-print) | matched | — |
 | 10.1007/s43762-024-00142-0 | Analysing trends of computational urban science and data science a | 2024-11-12 | 2024-11-12 | 2024-11-12 (published-online) | matched | — |
@@ -57,6 +58,7 @@ For Crossref works the office prefers published-print, falling back to published
 | 10.1080/02626667.2018.1430898 | Real-time assimilation of streamflow observations into a hydrologi | 2018-02-15 | 2018-02-17 | 2018-02-17 (published-print) | different_date_review_option | — |
 | 10.1080/19475705.2024.2364777 | A low-cost IoT-based deep learning method of water gauge measureme | 2024-07-08 | 2024-12-31 | 2024-12-31 (published-print) | different_date_review_option | — |
 | 10.1088/1748-9326/ab98b4 | Use of radar data for characterizing extreme precipitation at fine | 2020-08-05 | 2020-08-01 | 2020-08-01 (published-print) | different_date_review_option | — |
+| 10.1088/1748-9326/aec6b3 | Cross-sensor differences in Landsat Collection 2 spectral vegetati | 2026-11-25 | 2026-12-14 | 2026-12-14 (published-print) | different_date_review_option | — |
 | 10.1088/2515-7620/aeaad2 | Dynamical prediction of western North Pacific seasonal accumulated | 2026-10-01 | 2026-10-01 | 2026-10-01 (published-print) | matched | — |
 | 10.1109/access.2025.3636732 | Multi-Resolution Data Fusion for Resilient Flood Mapping | 2025-11-25 | (missing) | 2025 (published-print) | no_usable_crossref_publication_date | — |
 | 10.1109/past49659.2022.9975045 | Two-Way Pattern Synthesis for the Airborne Phased Array Radar (APA | 2022-10-11 | 2022-10-11 | 2022-10-11 (published-print) | matched | — |
@@ -80,6 +82,7 @@ For Crossref works the office prefers published-print, falling back to published
 | 10.1175/jcli-d-14-00448.1 | Distributions of Shallow to Very Deep Precipitation–Convection in  | 2015-11-15 | 2015-11-15 | 2015-11-15 (published-print) | matched | — |
 | 10.1175/jcli-d-19-0908.1 | Contrasting Behaviors between the Rapidly Intensifying and Slowly  | 2021-01-06 | 2021-02-01 | 2021-02 (published-print) | different_date_review_option | — |
 | 10.1175/jcli-d-25-0247.1 | The Role of Atmosphere–Ocean Coupling on the Prediction of Madden– | 2026-07-01 | 2026-07-01 | 2026-07-01 (published-print) | matched | — |
+| 10.1175/jpo-d-26-0035.1 | Fast Times at Lofoten High—Interactions between Near-Inertial Osci | 2026-11-01 | 2026-11-01 | 2026-11 (published-print) | matched | — |
 | 10.1175/jtech-d-18-0224.1 | Progress toward Characterization of the Atmospheric Boundary Layer | (missing) | 2019-11-01 | 2019-11 (published-print) | no_scout_date | — |
 | 10.1175/mwr-d-18-0246.1 | The Development of Severe Vortices within Simulated High-Shear, Lo | (missing) | 2019-06-01 | 2019-06 (published-print) | no_scout_date | — |
 | 10.1175/mwr-d-19-0146.1 | Observations of Extreme Short-Term Precipitation Associated with S | 2020-01-01 | 2020-01-01 | 2020-01-01 (published-print) | matched | — |
@@ -94,6 +97,7 @@ For Crossref works the office prefers published-print, falling back to published
 | 10.1175/waf-d-22-0178.1 | M-PERC: A New Satellite Microwave-Based Model to Diagnose the Onse | 2023-08-02 | 2023-08-01 | 2023-08 (published-print) | different_date_review_option | — |
 | 10.1175/waf-d-24-0249.1 | Evaluating the Performance of Microphysics Schemes against Observa | 2025-10-10 | 2025-11-01 | 2025-11 (published-print) | different_date_review_option | — |
 | 10.1175/waf-d-25-0044.1 | A Blending Method for Multiscale Valid Time Shifting within an RRF | 2026-10-01 | 2026-10-01 | 2026-10 (published-print) | matched | — |
+| 10.1175/waf-d-25-0129.1 | Impact of the Valid Time Shifting on Convective-Scale EnVar Analys | 2026-11-01 | 2026-11-01 | 2026-11 (published-print) | matched | — |
 | 10.1175/waf-d-25-0244.1 | On the Use of Freezing Rain Local Storm Reports for Quantitative P | 2026-08-01 | 2026-08-01 | 2026-08 (published-print) | matched | — |
 | 10.1175/waf-d-26-0084.1 | Evaluation of a Cumulus Scheme in the FV3-LAM and of Experimental  | 2026-10-01 | 2026-10-01 | 2026-10 (published-print) | matched | — |
 | 10.1175/wcas-d-23-0046.1 | Contextualizing Disaster Phases Using Social Media Data: Hurricane | 2023-11-10 | 2023-10-01 | 2023-10 (published-print) | different_date_review_option | — |

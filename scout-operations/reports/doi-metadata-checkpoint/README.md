@@ -6,11 +6,11 @@ Verified-source research inventory, not human approval or REACH publication.
 
 | Metric | Count |
 |---|---:|
-| Distinct DOI candidates | 278 |
-| Successful direct DOI lookups | 278 |
+| Distinct DOI candidates | 288 |
+| Successful direct DOI lookups | 288 |
 | DOI records with newly recoverable metadata | 14 |
 | Historical DataCite intake records | 188 |
-| Staged Scout discovery records | 108 |
+| Staged Scout discovery records | 109 |
 | Human metadata review units | 36 |
 
 ## Fields recovered
@@ -28,8 +28,8 @@ Verified-source research inventory, not human approval or REACH publication.
 | Classification | DOIs |
 |---|---:|
 | FIELDS_RECOVERABLE | 14 |
-| HISTORICAL_FIELDS_ALREADY_COVERED | 144 |
-| SCOUT_FIELDS_ALREADY_COVERED | 120 |
+| HISTORICAL_FIELDS_ALREADY_COVERED | 153 |
+| SCOUT_FIELDS_ALREADY_COVERED | 121 |
 
 ## Related Scout leads and metadata-review cases
 
