@@ -8,32 +8,32 @@
     "054d139eacf0c687ef4efe54be525198db20ffb47febe80683888beaa547103e"
   ],
   "reach_source_manifest_sha256": "8ad9e8e20cfc3953487463d4d3bb98eb2e64da2531877274a3e79d559df32f61",
-  "noaa_ir_manifest_sha256": "513810a5fa63efef75cb4750d5d1a8e69a14a1d418e84c0703304cae8db5ca25",
-  "noaa_ir_existing_reach_url_matches": 356,
+  "noaa_ir_manifest_sha256": "e10820fa397a03ff7eadeec5bee82b22b3d4426f13807786f8d3b7c420af8e0d",
+  "noaa_ir_existing_reach_url_matches": 355,
   "shared_identity_index_fingerprint": "70ea683f2f4f23a348d7acf959f56832e04be94d5aad2bc663e02ec62d7cd3e9",
   "public_scout_queue_overlap_dois": 54,
   "reach_source_records": 1281,
   "total": 614,
   "counts": {
-    "CONFIRMED_IN_REACH": 438,
-    "NOT_FOUND_IN_REACH_INDEX": 124,
+    "CONFIRMED_IN_REACH": 437,
+    "NOT_FOUND_IN_REACH_INDEX": 125,
     "LIKELY_IN_REACH": 52
   },
   "bulk_identity_screening": {
     "counts": {
       "NEEDS_IDENTITY_REVIEW": 52,
-      "NO_PUBLIC_REACH_MATCH": 124,
-      "VERIFIED_EXISTING_REACH": 438
+      "NO_PUBLIC_REACH_MATCH": 125,
+      "VERIFIED_EXISTING_REACH": 437
     },
     "evidence_basis_counts": {
       "DOCUMENTED_VERSION_OR_PUBLISHER_LINK_REQUIRES_REVIEW": 1,
       "EXACT_REACH_DOI_AND_TITLE": 86,
       "MULTIPLE_REACH_IDENTITIES": 2,
-      "NORMALIZED_TITLE_ONLY": 23,
-      "NO_PUBLIC_REACH_IDENTITY_MATCH": 124,
-      "OFFICIAL_IR_IDENTITY_AMBIGUOUS_OR_CONFLICTING": 13,
+      "NORMALIZED_TITLE_ONLY": 28,
+      "NO_PUBLIC_REACH_IDENTITY_MATCH": 125,
+      "OFFICIAL_IR_IDENTITY_AMBIGUOUS_OR_CONFLICTING": 8,
       "STRONG_IDENTITY_BUT_TITLE_OR_VERSION_DISAGREES": 13,
-      "VERIFIED_NOAA_IR_DOI_TO_REACH_URL_AND_TITLE": 351,
+      "VERIFIED_NOAA_IR_DOI_TO_REACH_URL_AND_TITLE": 350,
       "VERIFIED_PUBLISHER_DOI_TO_REACH_URL_AND_TITLE": 1
     },
     "source_dois": 614
@@ -4523,20 +4523,20 @@
       "doi": "10.1029/2022ms003230",
       "title": "the effect of advection on the three dimensional distribution of turbulent kinetic energy and its generation in idealized tropical cyclone simulations",
       "outcome": "LIKELY_IN_REACH",
-      "route": "VERIFY_OFFICIAL_IR_AND_VERSION_CONFLICT_ONCE",
+      "route": "VERIFY_TITLE_VERSION_ONCE",
       "scout_public_queue_matches": [],
       "scout_public_queue_match_count": 0,
       "scout_overlap": false,
       "noaa_ir_reach_check": {
-        "status": "AMBIGUOUS_IR_DOI_HOLD",
-        "official_url": null,
+        "status": "VERIFIED_IR_URL_NOT_IN_PUBLIC_REACH",
+        "official_url": "https://repository.library.noaa.gov/view/noaa/50496",
         "match_uid": null,
         "match_detail_shard": null
       },
       "bulk_identity_gate": {
         "status": "NEEDS_IDENTITY_REVIEW",
-        "route": "VERIFY_OFFICIAL_IR_AND_VERSION_CONFLICT_ONCE",
-        "basis": "OFFICIAL_IR_IDENTITY_AMBIGUOUS_OR_CONFLICTING",
+        "route": "VERIFY_TITLE_VERSION_ONCE",
+        "basis": "NORMALIZED_TITLE_ONLY",
         "verified_reach_uid": null,
         "verified_record_id": null,
         "verified_detail_path": null,
@@ -5298,25 +5298,25 @@
     {
       "doi": "10.1029/2024jd041494",
       "title": "impacts of on road vehicular emissions on us air quality a comparison of two mobile emission models moves and five",
-      "outcome": "LIKELY_IN_REACH",
-      "route": "VERIFY_OFFICIAL_IR_AND_VERSION_CONFLICT_ONCE",
+      "outcome": "NOT_FOUND_IN_REACH_INDEX",
+      "route": "ADVANCE_TO_FUNDING_AND_METADATA_RESEARCH",
       "scout_public_queue_matches": [],
       "scout_public_queue_match_count": 0,
       "scout_overlap": false,
       "noaa_ir_reach_check": {
-        "status": "AMBIGUOUS_IR_DOI_HOLD",
-        "official_url": null,
+        "status": "VERIFIED_IR_URL_NOT_IN_PUBLIC_REACH",
+        "official_url": "https://repository.library.noaa.gov/view/noaa/71817",
         "match_uid": null,
         "match_detail_shard": null
       },
       "bulk_identity_gate": {
-        "status": "NEEDS_IDENTITY_REVIEW",
-        "route": "VERIFY_OFFICIAL_IR_AND_VERSION_CONFLICT_ONCE",
-        "basis": "OFFICIAL_IR_IDENTITY_AMBIGUOUS_OR_CONFLICTING",
+        "status": "NO_PUBLIC_REACH_MATCH",
+        "route": "ADVANCE_TO_FUNDING_AND_METADATA_RESEARCH",
+        "basis": "NO_PUBLIC_REACH_IDENTITY_MATCH",
         "verified_reach_uid": null,
         "verified_record_id": null,
         "verified_detail_path": null,
-        "requires_human_identity_review": true
+        "requires_human_identity_review": false
       },
       "matches": [],
       "original_triage_modified": false,
@@ -6838,20 +6838,20 @@
       "doi": "10.1038/s41598-022-14929-w",
       "title": "observations of boundary layer wind and turbulence of a landfalling tropical cyclone",
       "outcome": "LIKELY_IN_REACH",
-      "route": "VERIFY_OFFICIAL_IR_AND_VERSION_CONFLICT_ONCE",
+      "route": "VERIFY_TITLE_VERSION_ONCE",
       "scout_public_queue_matches": [],
       "scout_public_queue_match_count": 0,
       "scout_overlap": false,
       "noaa_ir_reach_check": {
-        "status": "AMBIGUOUS_IR_DOI_HOLD",
-        "official_url": null,
+        "status": "VERIFIED_IR_URL_NOT_IN_PUBLIC_REACH",
+        "official_url": "https://repository.library.noaa.gov/view/noaa/44343",
         "match_uid": null,
         "match_detail_shard": null
       },
       "bulk_identity_gate": {
         "status": "NEEDS_IDENTITY_REVIEW",
-        "route": "VERIFY_OFFICIAL_IR_AND_VERSION_CONFLICT_ONCE",
-        "basis": "OFFICIAL_IR_IDENTITY_AMBIGUOUS_OR_CONFLICTING",
+        "route": "VERIFY_TITLE_VERSION_ONCE",
+        "basis": "NORMALIZED_TITLE_ONLY",
         "verified_reach_uid": null,
         "verified_record_id": null,
         "verified_detail_path": null,
@@ -8851,25 +8851,25 @@
     {
       "doi": "10.1175/aies-d-23-0104.1",
       "title": "a rose by any other name on basic scores from the 2 2 table and the plethora of names attached to them",
-      "outcome": "CONFIRMED_IN_REACH",
-      "route": "SKIP_ORIGINAL_NEW_OUTPUT_RESEARCH_KEEP_EXPANSION_SEED",
+      "outcome": "LIKELY_IN_REACH",
+      "route": "VERIFY_TITLE_VERSION_ONCE",
       "scout_public_queue_matches": [],
       "scout_public_queue_match_count": 0,
       "scout_overlap": false,
       "noaa_ir_reach_check": {
-        "status": "VERIFIED_OFFICIAL_IR_DOI_TO_EXISTING_REACH_URL",
-        "official_url": "https://repository.library.noaa.gov/view/noaa/61128",
-        "match_uid": "reachuid-v1-c024e61547651c793bd9952a53394f39",
-        "match_detail_shard": "agent-data/details/part-049.csv"
+        "status": "DOI_NOT_IN_VERIFIED_IR_INDEX_UNKNOWN",
+        "official_url": null,
+        "match_uid": null,
+        "match_detail_shard": null
       },
       "bulk_identity_gate": {
-        "status": "VERIFIED_EXISTING_REACH",
-        "route": "SKIP_ORIGINAL_NEW_OUTPUT_RESEARCH_KEEP_EXPANSION_SEED",
-        "basis": "VERIFIED_NOAA_IR_DOI_TO_REACH_URL_AND_TITLE",
-        "verified_reach_uid": "reachuid-v1-c024e61547651c793bd9952a53394f39",
-        "verified_record_id": "reach-000399",
-        "verified_detail_path": "agent-data/details/part-049.csv",
-        "requires_human_identity_review": false
+        "status": "NEEDS_IDENTITY_REVIEW",
+        "route": "VERIFY_TITLE_VERSION_ONCE",
+        "basis": "NORMALIZED_TITLE_ONLY",
+        "verified_reach_uid": null,
+        "verified_record_id": null,
+        "verified_detail_path": null,
+        "requires_human_identity_review": true
       },
       "matches": [
         {
@@ -8877,7 +8877,7 @@
           "record_id": "reach-000399",
           "doi_hit": false,
           "title_hit": true,
-          "official_ir_url_hit": true,
+          "official_ir_url_hit": false,
           "detail_path": "agent-data/details/part-049.csv"
         }
       ],
@@ -10518,20 +10518,20 @@
       "doi": "10.1175/jhm-d-18-0092.1",
       "title": "flash flood verification pondering precipitation proxies",
       "outcome": "LIKELY_IN_REACH",
-      "route": "VERIFY_OFFICIAL_IR_AND_VERSION_CONFLICT_ONCE",
+      "route": "VERIFY_TITLE_VERSION_ONCE",
       "scout_public_queue_matches": [],
       "scout_public_queue_match_count": 0,
       "scout_overlap": false,
       "noaa_ir_reach_check": {
-        "status": "AMBIGUOUS_IR_DOI_HOLD",
-        "official_url": null,
+        "status": "VERIFIED_IR_URL_NOT_IN_PUBLIC_REACH",
+        "official_url": "https://repository.library.noaa.gov/view/noaa/48331",
         "match_uid": null,
         "match_detail_shard": null
       },
       "bulk_identity_gate": {
         "status": "NEEDS_IDENTITY_REVIEW",
-        "route": "VERIFY_OFFICIAL_IR_AND_VERSION_CONFLICT_ONCE",
-        "basis": "OFFICIAL_IR_IDENTITY_AMBIGUOUS_OR_CONFLICTING",
+        "route": "VERIFY_TITLE_VERSION_ONCE",
+        "basis": "NORMALIZED_TITLE_ONLY",
         "verified_reach_uid": null,
         "verified_record_id": null,
         "verified_detail_path": null,
@@ -16450,20 +16450,20 @@
       "doi": "10.1175/waf-d-23-0081.1",
       "title": "statistical evaluation of different surface precipitation type algorithms and its implications for nwp prediction and operational decision making",
       "outcome": "LIKELY_IN_REACH",
-      "route": "VERIFY_OFFICIAL_IR_AND_VERSION_CONFLICT_ONCE",
+      "route": "VERIFY_TITLE_VERSION_ONCE",
       "scout_public_queue_matches": [],
       "scout_public_queue_match_count": 0,
       "scout_overlap": false,
       "noaa_ir_reach_check": {
-        "status": "AMBIGUOUS_IR_DOI_HOLD",
-        "official_url": null,
+        "status": "VERIFIED_IR_URL_NOT_IN_PUBLIC_REACH",
+        "official_url": "https://repository.library.noaa.gov/view/noaa/56222",
         "match_uid": null,
         "match_detail_shard": null
       },
       "bulk_identity_gate": {
         "status": "NEEDS_IDENTITY_REVIEW",
-        "route": "VERIFY_OFFICIAL_IR_AND_VERSION_CONFLICT_ONCE",
-        "basis": "OFFICIAL_IR_IDENTITY_AMBIGUOUS_OR_CONFLICTING",
+        "route": "VERIFY_TITLE_VERSION_ONCE",
+        "basis": "NORMALIZED_TITLE_ONLY",
         "verified_reach_uid": null,
         "verified_record_id": null,
         "verified_detail_path": null,
