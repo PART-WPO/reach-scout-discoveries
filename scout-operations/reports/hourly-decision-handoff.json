@@ -1,11 +1,18 @@
 {
   "schema": "reach-scout-hourly-decision-handoff-v1",
-  "ran_at": "2026-12-11T18:02:13.960788+00:00",
-  "source_selection_sha256": "f4446cea087083b465ccf47bd6a125bd463a0339a452e7ded9be9767f9a1c128",
-  "attempted_originals": 0,
+  "ran_at": "2026-12-14T05:38:09.588424+00:00",
+  "source_selection_sha256": "f797e56d5562546d5a9747f04a36f1268efe1fa4b110c1c8f9566d4003cc150d",
+  "attempted_originals": 1,
   "public_review_batches_validated_this_run": 0,
   "public_review_handoffs_staged": 0,
-  "outcomes": [],
+  "outcomes": [
+    {
+      "doi": "10.1029/2024jd041494",
+      "decision": "AMBIGUOUS_PUBLIC_IDENTITY",
+      "status": "BLOCKED",
+      "retry_after": "2026-12-15T05:38:09.588424+00:00"
+    }
+  ],
   "skipped_cooldown_or_already_staged": [
     {
       "doi": "10.1175/mwr-d-19-0165.1",
@@ -16,8 +23,8 @@
   "public_identity_retry_reconciliations": [],
   "private_hub_verification": "NOT_VERIFIED",
   "measurement": {
-    "metadata_resolver_calls": 0,
-    "provider_http_requests_observed": 0,
+    "metadata_resolver_calls": 1,
+    "provider_http_requests_observed": 2,
     "in_process_metadata_reuses": 0,
     "prior_research_note_sha256_reused": [],
     "avoided_requests_measured": null,
