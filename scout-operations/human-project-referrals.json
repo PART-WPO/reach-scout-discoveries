@@ -9,30 +9,21 @@
   "published_batch_paths": [
     "scout-discoveries/batches/2026-11-09-human-project-b332d53770e8cbc1d4.csv",
     "scout-discoveries/batches/2026-11-09-human-project-866c8052a22849b2de.csv",
-    "scout-discoveries/batches/2026-11-10-human-project-b8d519c3e1a123e83c.csv",
     "scout-discoveries/batches/2026-11-09-human-project-398fe73f0c7f3ffa37.csv",
-    "scout-discoveries/batches/2026-11-10-human-project-6c53903a7319371213.csv",
     "scout-discoveries/batches/2026-11-10-human-project-18f0a904d40d7fd8be.csv",
     "scout-discoveries/batches/2026-11-11-human-project-4687afbf63fe06fea0.csv",
     "scout-discoveries/batches/2026-11-09-human-project-8963668e6a0f98ac1c.csv",
     "scout-discoveries/batches/2026-11-09-human-project-f706c52fc493a7d6a2.csv",
-    "scout-discoveries/batches/2026-11-11-human-project-0d9ca4d64361951c31.csv",
-    "scout-discoveries/batches/2026-11-11-human-project-39f06212d958390941.csv",
     "scout-discoveries/batches/2026-11-09-human-project-ec8541bda93af057fc.csv",
     "scout-discoveries/batches/2026-11-06-human-project-b616c2488c1fe907f3.csv",
     "scout-discoveries/batches/2026-11-09-human-project-e8ae57179ced9c8d19.csv",
-    "scout-discoveries/batches/2026-11-09-aies-d-23-0094-wpo459-reclassification-001.csv",
     "scout-discoveries/batches/2026-11-09-human-project-d0211ffa5c6285cecf.csv",
     "scout-discoveries/batches/2026-11-10-human-project-31f68eaae5993b3626.csv",
-    "scout-discoveries/batches/2026-11-10-human-project-8eb678e5c990af2471.csv",
-    "scout-discoveries/batches/2026-11-10-human-project-e65c593e29a9643d34.csv",
-    "scout-discoveries/batches/2026-11-10-human-project-a6d179727eeaf598b3.csv",
     "scout-discoveries/batches/2026-11-10-human-project-3bb30323909753e956.csv",
     "scout-discoveries/batches/2026-11-10-human-project-bfcdcca18eb647d9c5.csv",
-    "scout-discoveries/batches/2026-11-11-human-project-febf4de412715b8e8b.csv",
-    "scout-discoveries/batches/2026-11-10-human-project-69e9278b9a8267f272.csv"
+    "scout-discoveries/batches/2026-11-11-human-project-febf4de412715b8e8b.csv"
   ],
-  "verified_public_scout_referral_batches": 24,
+  "verified_public_scout_referral_batches": 15,
   "human_reviewer_decisions": "NOT_VERIFIED",
   "private_hub_imports": "NOT_VERIFIED",
   "new_approved_reach_outputs": 0,
@@ -651,9 +642,20 @@
         ]
       },
       "public_identity": {
-        "status": "IN_PUBLIC_SCOUT_QUEUE",
-        "reason": "CONSISTENT_SCOUT_PUBLIC_MIRRORS",
+        "status": "CONFIRMED_PUBLIC_REACH_IDENTITY",
+        "reason": "UNIQUE_STRONG_IDENTIFIER_AND_TITLE",
         "matches": [
+          {
+            "source": "REACH",
+            "identity": "reachuid-v1-54d2b40348243b193477e8f68f6d97b9",
+            "title": "Adaptive conditional bias-penalized Kalman filter with minimization of degrees of freedom for noise for superior state estimation and prediction of extremes",
+            "location": "agent-data/details/part-025.csv",
+            "match_bases": [
+              "exact_doi",
+              "exact_url",
+              "normalized_title"
+            ]
+          },
           {
             "source": "SCOUT_PUBLISHED",
             "identity": "2026-11-10-human-project-b8d519c3e1a123e83c:2",
@@ -679,8 +681,8 @@
         ],
         "caveat": "Public snapshot only; private Hub decisions are not asserted.",
         "noaa_ir_reach_check": {
-          "status": "VERIFIED_IR_URL_NOT_IN_PUBLIC_REACH",
-          "official_url": "https://repository.library.noaa.gov/view/noaa/57846",
+          "status": "NOT_NEEDED_DIRECT_REACH",
+          "official_url": null,
           "match_uid": null,
           "match_detail_shard": null
         }
@@ -693,8 +695,8 @@
       },
       "disposition": "HOLD_ALREADY_IN_PUBLIC_REACH_OR_SCOUT",
       "review_question": "Reviewer question: Select and verify the correct SPARK parent for the explicitly funded WPO award NA16OAR4590232; confirm the output belongs with that parent before addition.",
-      "scout_inbox_status": "PUBLISHED_PUBLIC_SCOUT_FEED_NOT_PRIVATE_HUB",
-      "published_scout_batch_path": "scout-discoveries/batches/2026-11-10-human-project-b8d519c3e1a123e83c.csv",
+      "scout_inbox_status": "NOT_STAGED",
+      "published_scout_batch_path": null,
       "eligible_for_new_reach_addition": "NOT_VERIFIED",
       "private_hub_import": "NOT_VERIFIED",
       "human_approval": "NOT_VERIFIED"
@@ -788,7 +790,7 @@
             "source": "REACH",
             "identity": "reachuid-v1-eb7af09119c0d4bfb555525d5c2772ef",
             "title": "Extreme weather as an occupational hazard: Structural vulnerability among multilingual immigrant workers",
-            "location": "agent-data/details/part-094.csv",
+            "location": "agent-data/details/part-095.csv",
             "match_bases": [
               "exact_doi",
               "exact_url",
@@ -1258,9 +1260,20 @@
         ]
       },
       "public_identity": {
-        "status": "IN_PUBLIC_SCOUT_QUEUE",
-        "reason": "CONSISTENT_SCOUT_PUBLIC_MIRRORS",
+        "status": "CONFIRMED_PUBLIC_REACH_IDENTITY",
+        "reason": "UNIQUE_STRONG_IDENTIFIER_AND_TITLE",
         "matches": [
+          {
+            "source": "REACH",
+            "identity": "reachuid-v1-8d331d8a9f979cd0397a0e61712a1fd4",
+            "title": "Assessment of convection-permitting hydroclimate modeling in urban areas across the contiguous United States",
+            "location": "agent-data/details/part-016.csv",
+            "match_bases": [
+              "exact_doi",
+              "exact_url",
+              "normalized_title"
+            ]
+          },
           {
             "source": "SCOUT_PUBLISHED",
             "identity": "2026-11-10-human-project-6c53903a7319371213:2",
@@ -1286,7 +1299,7 @@
         ],
         "caveat": "Public snapshot only; private Hub decisions are not asserted.",
         "noaa_ir_reach_check": {
-          "status": "DOI_NOT_IN_VERIFIED_IR_INDEX_UNKNOWN",
+          "status": "NOT_NEEDED_DIRECT_REACH",
           "official_url": null,
           "match_uid": null,
           "match_detail_shard": null
@@ -1300,8 +1313,8 @@
       },
       "disposition": "HOLD_ALREADY_IN_PUBLIC_REACH_OR_SCOUT",
       "review_question": "Reviewer question: Select and verify the correct SPARK parent for the explicitly funded WPO award NA21OAR4590361; confirm the output belongs with that parent before addition.",
-      "scout_inbox_status": "PUBLISHED_PUBLIC_SCOUT_FEED_NOT_PRIVATE_HUB",
-      "published_scout_batch_path": "scout-discoveries/batches/2026-11-10-human-project-6c53903a7319371213.csv",
+      "scout_inbox_status": "NOT_STAGED",
+      "published_scout_batch_path": null,
       "eligible_for_new_reach_addition": "NOT_VERIFIED",
       "private_hub_import": "NOT_VERIFIED",
       "human_approval": "NOT_VERIFIED"
@@ -2251,9 +2264,20 @@
         ]
       },
       "public_identity": {
-        "status": "IN_PUBLIC_SCOUT_QUEUE",
-        "reason": "CONSISTENT_SCOUT_PUBLIC_MIRRORS",
+        "status": "CONFIRMED_PUBLIC_REACH_IDENTITY",
+        "reason": "UNIQUE_STRONG_IDENTIFIER_AND_TITLE",
         "matches": [
+          {
+            "source": "REACH",
+            "identity": "reachuid-v1-dc67d72f584cfdf949bf7efcd929c0e4",
+            "title": "HyG: A hydraulic geometry dataset derived from historical stream gage measurements across the conterminous US",
+            "location": "agent-data/details/part-036.csv",
+            "match_bases": [
+              "exact_doi",
+              "exact_url",
+              "normalized_title"
+            ]
+          },
           {
             "source": "SCOUT_PUBLISHED",
             "identity": "2026-11-11-human-project-0d9ca4d64361951c31:2",
@@ -2279,8 +2303,8 @@
         ],
         "caveat": "Public snapshot only; private Hub decisions are not asserted.",
         "noaa_ir_reach_check": {
-          "status": "VERIFIED_IR_URL_NOT_IN_PUBLIC_REACH",
-          "official_url": "https://repository.library.noaa.gov/view/noaa/67831",
+          "status": "NOT_NEEDED_DIRECT_REACH",
+          "official_url": null,
           "match_uid": null,
           "match_detail_shard": null
         }
@@ -2293,8 +2317,8 @@
       },
       "disposition": "HOLD_ALREADY_IN_PUBLIC_REACH_OR_SCOUT",
       "review_question": "Reviewer question: Select and verify the correct SPARK parent for the explicitly funded WPO award NA18OAR4590391; confirm the output belongs with that parent before addition.",
-      "scout_inbox_status": "PUBLISHED_PUBLIC_SCOUT_FEED_NOT_PRIVATE_HUB",
-      "published_scout_batch_path": "scout-discoveries/batches/2026-11-11-human-project-0d9ca4d64361951c31.csv",
+      "scout_inbox_status": "NOT_STAGED",
+      "published_scout_batch_path": null,
       "eligible_for_new_reach_addition": "NOT_VERIFIED",
       "private_hub_import": "NOT_VERIFIED",
       "human_approval": "NOT_VERIFIED"
@@ -2431,9 +2455,20 @@
         ]
       },
       "public_identity": {
-        "status": "IN_PUBLIC_SCOUT_QUEUE",
-        "reason": "CONSISTENT_SCOUT_PUBLIC_MIRRORS",
+        "status": "CONFIRMED_PUBLIC_REACH_IDENTITY",
+        "reason": "UNIQUE_STRONG_IDENTIFIER_AND_TITLE",
         "matches": [
+          {
+            "source": "REACH",
+            "identity": "reachuid-v1-0c72547206472f41f110dc4bceb4137c",
+            "title": "Dual physical pathways shape subseasonal-to-seasonal predictability of North American summer heat extremes",
+            "location": "agent-data/details/part-060.csv",
+            "match_bases": [
+              "exact_doi",
+              "exact_url",
+              "normalized_title"
+            ]
+          },
           {
             "source": "SCOUT_PUBLISHED",
             "identity": "2026-11-11-human-project-39f06212d958390941:2",
@@ -2459,8 +2494,8 @@
         ],
         "caveat": "Public snapshot only; private Hub decisions are not asserted.",
         "noaa_ir_reach_check": {
-          "status": "VERIFIED_IR_URL_NOT_IN_PUBLIC_REACH",
-          "official_url": "https://repository.library.noaa.gov/view/noaa/76179",
+          "status": "NOT_NEEDED_DIRECT_REACH",
+          "official_url": null,
           "match_uid": null,
           "match_detail_shard": null
         }
@@ -2473,8 +2508,8 @@
       },
       "disposition": "HOLD_ALREADY_IN_PUBLIC_REACH_OR_SCOUT",
       "review_question": "Reviewer question: Select and verify the correct SPARK parent for the explicitly funded WPO award NA22OAR4590217; confirm the output belongs with that parent before addition.",
-      "scout_inbox_status": "PUBLISHED_PUBLIC_SCOUT_FEED_NOT_PRIVATE_HUB",
-      "published_scout_batch_path": "scout-discoveries/batches/2026-11-11-human-project-39f06212d958390941.csv",
+      "scout_inbox_status": "NOT_STAGED",
+      "published_scout_batch_path": null,
       "eligible_for_new_reach_addition": "NOT_VERIFIED",
       "private_hub_import": "NOT_VERIFIED",
       "human_approval": "NOT_VERIFIED"
@@ -2549,7 +2584,7 @@
             "source": "REACH",
             "identity": "reachuid-v1-0117eb8185241b58c871d0036ef11add",
             "title": "Dynamical prediction of western North Pacific seasonal accumulated cyclone energy with experimental SFS reforecasts",
-            "location": "agent-data/details/part-060.csv",
+            "location": "agent-data/details/part-061.csv",
             "match_bases": [
               "exact_doi",
               "exact_url",
@@ -3042,9 +3077,20 @@
         ]
       },
       "public_identity": {
-        "status": "IN_PUBLIC_SCOUT_QUEUE",
-        "reason": "CONSISTENT_SCOUT_PUBLIC_MIRRORS",
+        "status": "CONFIRMED_PUBLIC_REACH_IDENTITY",
+        "reason": "UNIQUE_STRONG_IDENTIFIER_AND_TITLE",
         "matches": [
+          {
+            "source": "REACH",
+            "identity": "reachuid-v1-cbf394c149d410bcbd7cd947bfa4326f",
+            "title": "Generative Ensemble Deep Learning Severe Weather Prediction from a Deterministic Convection-Allowing Model",
+            "location": "agent-data/details/part-065.csv",
+            "match_bases": [
+              "exact_doi",
+              "exact_url",
+              "normalized_title"
+            ]
+          },
           {
             "source": "SCOUT_PUBLISHED",
             "identity": "2026-11-09-aies-d-23-0094-wpo459-reclassification-001:2",
@@ -3070,7 +3116,7 @@
         ],
         "caveat": "Public snapshot only; private Hub decisions are not asserted.",
         "noaa_ir_reach_check": {
-          "status": "DOI_NOT_IN_VERIFIED_IR_INDEX_UNKNOWN",
+          "status": "NOT_NEEDED_DIRECT_REACH",
           "official_url": null,
           "match_uid": null,
           "match_detail_shard": null
@@ -3084,8 +3130,8 @@
       },
       "disposition": "HOLD_ALREADY_IN_PUBLIC_REACH_OR_SCOUT",
       "review_question": "Reviewer question: Is this independently published output a deliverable of SPARK primary award NA19OAR4590128 (rather than merely topically related), and if so which project parent should it use?",
-      "scout_inbox_status": "PUBLISHED_PUBLIC_SCOUT_FEED_NOT_PRIVATE_HUB",
-      "published_scout_batch_path": "scout-discoveries/batches/2026-11-09-aies-d-23-0094-wpo459-reclassification-001.csv",
+      "scout_inbox_status": "NOT_STAGED",
+      "published_scout_batch_path": null,
       "eligible_for_new_reach_addition": "NOT_VERIFIED",
       "private_hub_import": "NOT_VERIFIED",
       "human_approval": "NOT_VERIFIED"
@@ -3445,9 +3491,20 @@
         ]
       },
       "public_identity": {
-        "status": "IN_PUBLIC_SCOUT_QUEUE",
-        "reason": "CONSISTENT_SCOUT_PUBLIC_MIRRORS",
+        "status": "CONFIRMED_PUBLIC_REACH_IDENTITY",
+        "reason": "UNIQUE_STRONG_IDENTIFIER_AND_TITLE",
         "matches": [
+          {
+            "source": "REACH",
+            "identity": "reachuid-v1-7a41ab4544ac040539bfef3e31cae831",
+            "title": "Estimates of Entrainment Zone Depth across the United States from Dual-Polarization WSR-88D Radar Observations",
+            "location": "agent-data/details/part-132.csv",
+            "match_bases": [
+              "exact_doi",
+              "exact_url",
+              "normalized_title"
+            ]
+          },
           {
             "source": "SCOUT_PUBLISHED",
             "identity": "2026-11-10-human-project-8eb678e5c990af2471:2",
@@ -3473,8 +3530,8 @@
         ],
         "caveat": "Public snapshot only; private Hub decisions are not asserted.",
         "noaa_ir_reach_check": {
-          "status": "VERIFIED_IR_URL_NOT_IN_PUBLIC_REACH",
-          "official_url": "https://repository.library.noaa.gov/view/noaa/72506",
+          "status": "NOT_NEEDED_DIRECT_REACH",
+          "official_url": null,
           "match_uid": null,
           "match_detail_shard": null
         }
@@ -3487,8 +3544,8 @@
       },
       "disposition": "HOLD_ALREADY_IN_PUBLIC_REACH_OR_SCOUT",
       "review_question": "Reviewer question: Select and verify the correct SPARK parent for the explicitly funded WPO award NA24OARX459C0006; confirm the output belongs with that parent before addition.",
-      "scout_inbox_status": "PUBLISHED_PUBLIC_SCOUT_FEED_NOT_PRIVATE_HUB",
-      "published_scout_batch_path": "scout-discoveries/batches/2026-11-10-human-project-8eb678e5c990af2471.csv",
+      "scout_inbox_status": "NOT_STAGED",
+      "published_scout_batch_path": null,
       "eligible_for_new_reach_addition": "NOT_VERIFIED",
       "private_hub_import": "NOT_VERIFIED",
       "human_approval": "NOT_VERIFIED"
@@ -3555,9 +3612,20 @@
         ]
       },
       "public_identity": {
-        "status": "IN_PUBLIC_SCOUT_QUEUE",
-        "reason": "CONSISTENT_SCOUT_PUBLIC_MIRRORS",
+        "status": "CONFIRMED_PUBLIC_REACH_IDENTITY",
+        "reason": "UNIQUE_STRONG_IDENTIFIER_AND_TITLE",
         "matches": [
+          {
+            "source": "REACH",
+            "identity": "reachuid-v1-527e9e39a46ac895208775184257b356",
+            "title": "Convection-Allowing Ensemble-Based Land-Atmosphere Coupled Background Error Covariance and Its Sampling Error: A Dryline Case Study",
+            "location": "agent-data/details/part-131.csv",
+            "match_bases": [
+              "exact_doi",
+              "exact_url",
+              "normalized_title"
+            ]
+          },
           {
             "source": "SCOUT_PUBLISHED",
             "identity": "2026-11-10-human-project-e65c593e29a9643d34:2",
@@ -3583,8 +3651,8 @@
         ],
         "caveat": "Public snapshot only; private Hub decisions are not asserted.",
         "noaa_ir_reach_check": {
-          "status": "VERIFIED_IR_URL_NOT_IN_PUBLIC_REACH",
-          "official_url": "https://repository.library.noaa.gov/view/noaa/77973",
+          "status": "NOT_NEEDED_DIRECT_REACH",
+          "official_url": null,
           "match_uid": null,
           "match_detail_shard": null
         }
@@ -3597,8 +3665,8 @@
       },
       "disposition": "HOLD_ALREADY_IN_PUBLIC_REACH_OR_SCOUT",
       "review_question": "Reviewer question: Select and verify the correct SPARK parent for the explicitly funded WPO award NA24OARX459C0001; confirm the output belongs with that parent before addition.",
-      "scout_inbox_status": "PUBLISHED_PUBLIC_SCOUT_FEED_NOT_PRIVATE_HUB",
-      "published_scout_batch_path": "scout-discoveries/batches/2026-11-10-human-project-e65c593e29a9643d34.csv",
+      "scout_inbox_status": "NOT_STAGED",
+      "published_scout_batch_path": null,
       "eligible_for_new_reach_addition": "NOT_VERIFIED",
       "private_hub_import": "NOT_VERIFIED",
       "human_approval": "NOT_VERIFIED"
@@ -3739,9 +3807,20 @@
         ]
       },
       "public_identity": {
-        "status": "IN_PUBLIC_SCOUT_QUEUE",
-        "reason": "CONSISTENT_SCOUT_PUBLIC_MIRRORS",
+        "status": "CONFIRMED_PUBLIC_REACH_IDENTITY",
+        "reason": "UNIQUE_STRONG_IDENTIFIER_AND_TITLE",
         "matches": [
+          {
+            "source": "REACH",
+            "identity": "reachuid-v1-a8f80aa084326931ffbc5f0afc3dcd77",
+            "title": "A Progress Report on the Development of the High-Resolution Rapid Refresh Ensemble",
+            "location": "agent-data/details/part-028.csv",
+            "match_bases": [
+              "exact_doi",
+              "exact_url",
+              "normalized_title"
+            ]
+          },
           {
             "source": "SCOUT_PUBLISHED",
             "identity": "2026-11-10-human-project-a6d179727eeaf598b3:2",
@@ -3767,8 +3846,8 @@
         ],
         "caveat": "Public snapshot only; private Hub decisions are not asserted.",
         "noaa_ir_reach_check": {
-          "status": "VERIFIED_IR_URL_NOT_IN_PUBLIC_REACH",
-          "official_url": "https://repository.library.noaa.gov/view/noaa/30977",
+          "status": "NOT_NEEDED_DIRECT_REACH",
+          "official_url": null,
           "match_uid": null,
           "match_detail_shard": null
         }
@@ -3781,8 +3860,8 @@
       },
       "disposition": "HOLD_ALREADY_IN_PUBLIC_REACH_OR_SCOUT",
       "review_question": "Reviewer question: Select and verify the correct SPARK parent for the explicitly funded WPO award NA17OAR4590172; confirm the output belongs with that parent before addition.",
-      "scout_inbox_status": "PUBLISHED_PUBLIC_SCOUT_FEED_NOT_PRIVATE_HUB",
-      "published_scout_batch_path": "scout-discoveries/batches/2026-11-10-human-project-a6d179727eeaf598b3.csv",
+      "scout_inbox_status": "NOT_STAGED",
+      "published_scout_batch_path": null,
       "eligible_for_new_reach_addition": "NOT_VERIFIED",
       "private_hub_import": "NOT_VERIFIED",
       "human_approval": "NOT_VERIFIED"
@@ -4222,9 +4301,20 @@
         ]
       },
       "public_identity": {
-        "status": "IN_PUBLIC_SCOUT_QUEUE",
-        "reason": "CONSISTENT_SCOUT_PUBLIC_MIRRORS",
+        "status": "CONFIRMED_PUBLIC_REACH_IDENTITY",
+        "reason": "UNIQUE_STRONG_IDENTIFIER_AND_TITLE",
         "matches": [
+          {
+            "source": "REACH",
+            "identity": "reachuid-v1-161df3da077a655859e8d0291586c77e",
+            "title": "Exploring the Explainability of a Machine Learning Tool to Improve Severe Thunderstorm Wind Reports",
+            "location": "agent-data/details/part-065.csv",
+            "match_bases": [
+              "exact_doi",
+              "exact_url",
+              "normalized_title"
+            ]
+          },
           {
             "source": "SCOUT_PUBLISHED",
             "identity": "2026-11-10-human-project-69e9278b9a8267f272:2",
@@ -4250,7 +4340,7 @@
         ],
         "caveat": "Public snapshot only; private Hub decisions are not asserted.",
         "noaa_ir_reach_check": {
-          "status": "DOI_NOT_IN_VERIFIED_IR_INDEX_UNKNOWN",
+          "status": "NOT_NEEDED_DIRECT_REACH",
           "official_url": null,
           "match_uid": null,
           "match_detail_shard": null
@@ -4264,8 +4354,8 @@
       },
       "disposition": "HOLD_ALREADY_IN_PUBLIC_REACH_OR_SCOUT",
       "review_question": "Reviewer question: Select and verify the correct SPARK parent for the explicitly funded WPO award NA19OAR4590133; confirm the output belongs with that parent before addition.",
-      "scout_inbox_status": "PUBLISHED_PUBLIC_SCOUT_FEED_NOT_PRIVATE_HUB",
-      "published_scout_batch_path": "scout-discoveries/batches/2026-11-10-human-project-69e9278b9a8267f272.csv",
+      "scout_inbox_status": "NOT_STAGED",
+      "published_scout_batch_path": null,
       "eligible_for_new_reach_addition": "NOT_VERIFIED",
       "private_hub_import": "NOT_VERIFIED",
       "human_approval": "NOT_VERIFIED"
